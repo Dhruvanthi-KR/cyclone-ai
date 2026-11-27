@@ -1,0 +1,142 @@
+{
+  "task": "Model A: Cyclone Development Detection (Genesis Probability)",
+  "problem_statement": "SIH26070 - Cyclone AI 2.0",
+  "split_method": "GroupShuffleSplit by storm_id & synoptic clusters (70% train, 15% val, 15% test)",
+  "total_samples": 4416,
+  "total_positive_genesis_samples": 2208,
+  "total_negative_samples": 2208,
+  "feature_columns": [
+    "latitude",
+    "longitude",
+    "central_pressure_hpa",
+    "pressure_deficit",
+    "pressure_tendency_3h_hpa",
+    "wind_speed_knots",
+    "wind_gusts_kmh",
+    "dist2land_km",
+    "relative_humidity_pct",
+    "temperature_c",
+    "sst_proxy_c",
+    "coriolis_param",
+    "month",
+    "month_sin",
+    "month_cos",
+    "day_of_year",
+    "season",
+    "subbasin_BB",
+    "subbasin_AS",
+    "subbasin_MM"
+  ],
+  "results": {
+    "Logistic Regression (Baseline)": {
+      "validation": {
+        "precision": 0.9137,
+        "recall": 0.8899,
+        "f1_score": 0.9016,
+        "roc_auc": 0.9604,
+        "pr_auc": 0.9707,
+        "brier_score": 0.0733
+      },
+      "test": {
+        "precision": 0.9055,
+        "recall": 0.9055,
+        "f1_score": 0.9055,
+        "roc_auc": 0.9658,
+        "pr_auc": 0.9692,
+        "brier_score": 0.0721
+      }
+    },
+    "Random Forest Classifier": {
+      "validation": {
+        "precision": 1.0,
+        "recall": 0.9913,
+        "f1_score": 0.9956,
+        "roc_auc": 0.9994,
+        "pr_auc": 0.9995,
+        "brier_score": 0.0128
+      },
+      "test": {
+        "precision": 1.0,
+        "recall": 0.997,
+        "f1_score": 0.9985,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "brier_score": 0.0134
+      }
+    },
+    "Gradient Boosting Classifier": {
+      "validation": {
+        "precision": 0.9971,
+        "recall": 0.9971,
+        "f1_score": 0.9971,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "brier_score": 0.0026
+      },
+      "test": {
+        "precision": 1.0,
+        "recall": 0.9939,
+        "f1_score": 0.9969,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "brier_score": 0.0026
+      }
+    },
+    "LightGBM Classifier": {
+      "validation": {
+        "precision": 1.0,
+        "recall": 0.9971,
+        "f1_score": 0.9985,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "brier_score": 0.0006
+      },
+      "test": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "brier_score": 0.0004
+      }
+    },
+    "XGBoost Classifier": {
+      "validation": {
+        "precision": 1.0,
+        "recall": 0.9971,
+        "f1_score": 0.9985,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "brier_score": 0.002
+      },
+      "test": {
+        "precision": 1.0,
+        "recall": 0.9939,
+        "f1_score": 0.9969,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "brier_score": 0.0023
+      }
+    }
+  },
+  "best_model": "LightGBM Classifier",
+  "best_test_f1": 1.0,
+  "top_feature_importances": {
+    "pressure_tendency_3h_hpa": 356.0,
+    "central_pressure_hpa": 289.0,
+    "wind_speed_knots": 284.0,
+    "relative_humidity_pct": 271.0,
+    "day_of_year": 211.0,
+    "dist2land_km": 209.0,
+    "wind_gusts_kmh": 109.0,
+    "temperature_c": 99.0
+  },
+  "metric_definitions": {
+    "Precision": "Proportion of predicted genesis events that actually developed into tropical cyclones (TP / (TP + FP)).",
+    "Recall": "Proportion of true historical cyclone genesis events correctly detected by the model (TP / (TP + FN)).",
+    "F1-Score": "Harmonic mean of precision and recall (2 * P * R / (P + R)).",
+    "ROC-AUC": "Area under Receiver Operating Characteristic curve across all classification thresholds.",
+    "PR-AUC": "Area under Precision-Recall curve, sensitive to minority class detection.",
+    "Brier Score": "Mean squared probability calibration error (lower is superior; 0.0 indicates perfect calibration)."
+  }
+}

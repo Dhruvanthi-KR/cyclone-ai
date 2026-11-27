@@ -1,0 +1,236 @@
+{
+  "task": "Model B: Multi-Lead Cyclone Intensity Forecasting",
+  "problem_statement": "SIH26070 - Cyclone AI 2.0",
+  "dataset_source": "C:\\Users\\dhruv\\OneDrive\\Documents\\cyclone-ai\\datasets\\processed\\cyclones_modern_satellite_era.csv",
+  "split_method": "GroupShuffleSplit by storm_id (70% train, 15% val, 15% test). Zero storm leakage.",
+  "forecast_horizons": [
+    6,
+    12,
+    24,
+    48,
+    72
+  ],
+  "horizons_evaluation": {
+    "6h": {
+      "lead_hours": 6,
+      "test_sample_count": 1814,
+      "models": {
+        "Persistence": {
+          "mae_knots": 2.65,
+          "mae_kmh": 4.92,
+          "rmse_knots": 5.58,
+          "r2_score": 0.9179,
+          "imd_category_accuracy_pct": 76.9
+        },
+        "Ridge Regression": {
+          "mae_knots": 3.08,
+          "mae_kmh": 5.71,
+          "rmse_knots": 5.21,
+          "r2_score": 0.9285,
+          "imd_category_accuracy_pct": 73.43
+        },
+        "Gradient Boosting": {
+          "mae_knots": 2.9,
+          "mae_kmh": 5.37,
+          "rmse_knots": 4.61,
+          "r2_score": 0.9441,
+          "imd_category_accuracy_pct": 74.59
+        },
+        "LightGBM Regressor": {
+          "mae_knots": 2.85,
+          "mae_kmh": 5.28,
+          "rmse_knots": 4.54,
+          "r2_score": 0.9458,
+          "imd_category_accuracy_pct": 74.92
+        },
+        "XGBoost Regressor": {
+          "mae_knots": 2.88,
+          "mae_kmh": 5.34,
+          "rmse_knots": 4.66,
+          "r2_score": 0.9428,
+          "imd_category_accuracy_pct": 74.75,
+          "pressure_mae_hpa": 1.65,
+          "pressure_rmse_hpa": 2.97
+        }
+      },
+      "best_model": "Persistence"
+    },
+    "12h": {
+      "lead_hours": 12,
+      "test_sample_count": 1814,
+      "models": {
+        "Persistence": {
+          "mae_knots": 4.92,
+          "mae_kmh": 9.11,
+          "rmse_knots": 9.2,
+          "r2_score": 0.777,
+          "imd_category_accuracy_pct": 61.36
+        },
+        "Ridge Regression": {
+          "mae_knots": 5.36,
+          "mae_kmh": 9.92,
+          "rmse_knots": 8.42,
+          "r2_score": 0.813,
+          "imd_category_accuracy_pct": 51.76
+        },
+        "Gradient Boosting": {
+          "mae_knots": 4.74,
+          "mae_kmh": 8.77,
+          "rmse_knots": 7.07,
+          "r2_score": 0.8683,
+          "imd_category_accuracy_pct": 56.23
+        },
+        "LightGBM Regressor": {
+          "mae_knots": 4.72,
+          "mae_kmh": 8.75,
+          "rmse_knots": 7.13,
+          "r2_score": 0.8659,
+          "imd_category_accuracy_pct": 57.22
+        },
+        "XGBoost Regressor": {
+          "mae_knots": 4.7,
+          "mae_kmh": 8.7,
+          "rmse_knots": 7.06,
+          "r2_score": 0.8687,
+          "imd_category_accuracy_pct": 56.84,
+          "pressure_mae_hpa": 2.76,
+          "pressure_rmse_hpa": 4.83
+        }
+      },
+      "best_model": "XGBoost Regressor"
+    },
+    "24h": {
+      "lead_hours": 24,
+      "test_sample_count": 1814,
+      "models": {
+        "Persistence": {
+          "mae_knots": 8.76,
+          "mae_kmh": 16.22,
+          "rmse_knots": 14.91,
+          "r2_score": 0.4142,
+          "imd_category_accuracy_pct": 46.25
+        },
+        "Ridge Regression": {
+          "mae_knots": 8.81,
+          "mae_kmh": 16.32,
+          "rmse_knots": 12.81,
+          "r2_score": 0.5679,
+          "imd_category_accuracy_pct": 38.31
+        },
+        "Gradient Boosting": {
+          "mae_knots": 7.06,
+          "mae_kmh": 13.07,
+          "rmse_knots": 10.4,
+          "r2_score": 0.715,
+          "imd_category_accuracy_pct": 45.31
+        },
+        "LightGBM Regressor": {
+          "mae_knots": 7.16,
+          "mae_kmh": 13.27,
+          "rmse_knots": 10.52,
+          "r2_score": 0.7085,
+          "imd_category_accuracy_pct": 44.6
+        },
+        "XGBoost Regressor": {
+          "mae_knots": 7.03,
+          "mae_kmh": 13.02,
+          "rmse_knots": 10.32,
+          "r2_score": 0.7193,
+          "imd_category_accuracy_pct": 45.37,
+          "pressure_mae_hpa": 3.95,
+          "pressure_rmse_hpa": 6.9
+        }
+      },
+      "best_model": "XGBoost Regressor"
+    },
+    "48h": {
+      "lead_hours": 48,
+      "test_sample_count": 1422,
+      "models": {
+        "Persistence": {
+          "mae_knots": 13.77,
+          "mae_kmh": 25.5,
+          "rmse_knots": 21.08,
+          "r2_score": 0.0054,
+          "imd_category_accuracy_pct": 30.59
+        },
+        "Ridge Regression": {
+          "mae_knots": 12.78,
+          "mae_kmh": 23.67,
+          "rmse_knots": 17.24,
+          "r2_score": 0.3348,
+          "imd_category_accuracy_pct": 30.38
+        },
+        "Gradient Boosting": {
+          "mae_knots": 11.75,
+          "mae_kmh": 21.76,
+          "rmse_knots": 15.96,
+          "r2_score": 0.4302,
+          "imd_category_accuracy_pct": 31.43
+        },
+        "LightGBM Regressor": {
+          "mae_knots": 11.97,
+          "mae_kmh": 22.16,
+          "rmse_knots": 16.36,
+          "r2_score": 0.4015,
+          "imd_category_accuracy_pct": 29.75
+        },
+        "XGBoost Regressor": {
+          "mae_knots": 11.46,
+          "mae_kmh": 21.23,
+          "rmse_knots": 15.59,
+          "r2_score": 0.4562,
+          "imd_category_accuracy_pct": 31.72,
+          "pressure_mae_hpa": 6.74,
+          "pressure_rmse_hpa": 10.28
+        }
+      },
+      "best_model": "XGBoost Regressor"
+    },
+    "72h": {
+      "lead_hours": 72,
+      "test_sample_count": 1089,
+      "models": {
+        "Persistence": {
+          "mae_knots": 16.68,
+          "mae_kmh": 30.89,
+          "rmse_knots": 25.12,
+          "r2_score": -0.2485,
+          "imd_category_accuracy_pct": 22.96
+        },
+        "Ridge Regression": {
+          "mae_knots": 15.14,
+          "mae_kmh": 28.04,
+          "rmse_knots": 19.8,
+          "r2_score": 0.2243,
+          "imd_category_accuracy_pct": 23.23
+        },
+        "Gradient Boosting": {
+          "mae_knots": 14.76,
+          "mae_kmh": 27.34,
+          "rmse_knots": 20.06,
+          "r2_score": 0.2038,
+          "imd_category_accuracy_pct": 24.52
+        },
+        "LightGBM Regressor": {
+          "mae_knots": 14.31,
+          "mae_kmh": 26.51,
+          "rmse_knots": 19.29,
+          "r2_score": 0.2638,
+          "imd_category_accuracy_pct": 28.65
+        },
+        "XGBoost Regressor": {
+          "mae_knots": 14.54,
+          "mae_kmh": 26.92,
+          "rmse_knots": 19.8,
+          "r2_score": 0.2249,
+          "imd_category_accuracy_pct": 25.8,
+          "pressure_mae_hpa": 8.38,
+          "pressure_rmse_hpa": 12.45
+        }
+      },
+      "best_model": "LightGBM Regressor"
+    }
+  },
+  "notes": "Multi-lead intensity models forecast sustained surface wind speed and central pressure evolution across 6h, 12h, 24h, 48h, and 72h lead times. Preserves and extends the earlier single-step spatial synoptic baseline."
+}

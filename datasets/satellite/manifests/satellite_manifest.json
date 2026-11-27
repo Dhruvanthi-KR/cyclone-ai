@@ -1,0 +1,33 @@
+{
+  "pipeline_name": "Cyclone AI Satellite Preprocessing Pipeline",
+  "generated_timestamp": "2026-10-29T15:03:09.576189+00:00",
+  "target_size": [
+    256,
+    256
+  ],
+  "total_input_files": 1,
+  "successfully_processed": 1,
+  "rejected_files_count": 0,
+  "manifest_entries": [
+    {
+      "source_filename": "calibration_test_frame.png",
+      "processed_filename": "calibration_test_frame_standardized.png",
+      "original_dimensions": [
+        300,
+        300
+      ],
+      "processed_dimensions": [
+        256,
+        256
+      ],
+      "mode": "L",
+      "original_sha256": "3d759ff97030a6c7fc9b3513f0f6b77405f3bf23c905d7fd6075b393a98b45d1",
+      "processed_sha256": "20ce69a7704d651cfcd10ea5363a1a63f11bfdbec318f288ff2d51019cc7571d",
+      "processed_timestamp": "2026-10-29T15:03:09.576031+00:00",
+      "labeled": false,
+      "label_provenance": "Unlabeled satellite acquisition frame (Task 2 ingestion pipeline)"
+    }
+  ],
+  "rejected_entries": [],
+  "specifications_note": "Per SIH26070 Task 2 guidelines: Real satellite data requires authenticated MOSDAC (ISRO) or IMD data access protocols. This pipeline standardizes multi-spectral infrared channels (TIR-1 10.8um, TIR-2 12.0um) to uniform 256x256 pixel geometries."
+}

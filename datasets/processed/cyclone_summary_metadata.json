@@ -1,0 +1,70 @@
+{
+  "dataset_name": "Cyclone AI - North Indian Ocean Historical Best Tracks",
+  "problem_statement": "SIH26070",
+  "source_authority": "NOAA NCEI International Best Track Archive for Climate Stewardship (IBTrACS)",
+  "source_version": "v04r01",
+  "regional_specialized_center": "RSMC New Delhi / India Meteorological Department (IMD)",
+  "source_url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.NI.list.v04r01.csv",
+  "basin": "North Indian Ocean (NI)",
+  "subbasins": {
+    "BB": "Bay of Bengal",
+    "AS": "Arabian Sea",
+    "MM": "Myanmar / Overland transition"
+  },
+  "full_dataset_statistics": {
+    "total_records": 62873,
+    "unique_cyclones": 1860,
+    "start_year": 1842,
+    "end_year": 2026,
+    "wind_speed_coverage_percent": 31.21,
+    "pressure_coverage_percent": 20.41,
+    "subbasin_distribution": {
+      "BB": 42436,
+      "AS": 15426,
+      "MM": 4529,
+      "nan": 449,
+      "GM": 25,
+      "CS": 8
+    }
+  },
+  "modern_satellite_era_statistics": {
+    "start_year": 1990,
+    "total_records": 14433,
+    "unique_cyclones": 369,
+    "wind_speed_coverage_percent": 96.23,
+    "pressure_coverage_percent": 79.31,
+    "named_storms_count": 106,
+    "imd_category_distribution": {
+      "Depression (D)": 5803,
+      "Deep Depression (DD)": 2815,
+      "Cyclonic Storm (CS)": 2403,
+      "Severe Cyclonic Storm (SCS)": 889,
+      "Low Pressure Area / Remnant": 803,
+      "Very Severe Cyclonic Storm (VSCS)": 746,
+      "Unknown": 544,
+      "Extremely Severe Cyclonic Storm (ESCS)": 378,
+      "Super Cyclonic Storm (SuCS)": 52
+    }
+  },
+  "fields_dictionary": {
+    "storm_id": "Unique IBTrACS storm identifier (e.g. 1999298N12093)",
+    "season": "Year of occurrence (integer)",
+    "storm_number": "Sequential storm number of the season",
+    "storm_name": "Official cyclone name assigned by WMO/IMD or UNNAMED",
+    "iso_time": "UTC Timestamp in ISO 8601 format (YYYY-MM-DD HH:MM:SS)",
+    "basin": "Basin identifier ('NI' = North Indian Ocean)",
+    "subbasin": "Subbasin identifier ('BB' = Bay of Bengal, 'AS' = Arabian Sea)",
+    "nature": "Storm nature ('TS' = Tropical Storm, 'ET' = Extratropical, 'DS' = Disturbance)",
+    "latitude": "Latitude coordinate in degrees North [-90, 90]",
+    "longitude": "Longitude coordinate in degrees East [-180, 180]",
+    "dist2land_km": "Distance to nearest coastline in kilometers",
+    "landfall": "Landfall status (0 for exact landfall point)",
+    "wind_speed_knots": "Harmonized maximum sustained wind speed (knots)",
+    "wind_speed_kmh": "Harmonized maximum sustained wind speed (km/h)",
+    "wind_speed_ms": "Harmonized maximum sustained wind speed (m/s)",
+    "central_pressure_hpa": "Harmonized minimum central pressure (hPa/mb)",
+    "imd_category": "Official IMD storm classification (SuCS, ESCS, VSCS, SCS, CS, DD, D)",
+    "saffir_simpson_category": "Saffir-Simpson Hurricane Wind Scale Category",
+    "primary_wind_source": "Reporting authority for the harmonized wind speed (IMD, WMO, JTWC)"
+  }
+}
