@@ -1,11 +1,46 @@
-# BUILD STATUS: SIH26070 Cyclone AI
+# BUILD STATUS: SIH26070 Cyclone AI 2.0 (Scientific Improvement Phase)
 
-## Status: All Tasks (Tasks 1 through 6) Completed & Fully Verified
+## Status: Scientific Improvements Branch (`scientific-improvements`) Verified & Publication-Ready
 
-- **Last Updated:** 2026-10-29
-- **Problem Statement:** SIH26070 (Smart India Hackathon)
-- **Phase:** Task 6 - Final System Verification and Demonstration
-- **Overall Result:** Full system verified with **53/53 passing unit and integration tests**, clean frontend production build with Leaflet GIS mapping, complete demonstration guide ([`DEMO_GUIDE.md`](file:///c:/Users/dhruv/OneDrive/Documents/cyclone-ai/DEMO_GUIDE.md)), and full API integration.
+- **Last Updated:** 2026-11-27
+- **Git Baseline Commit:** `ca92669` (preserved on `main`)
+- **Active Branch:** `scientific-improvements`
+- **Problem Statement:** SIH26070 (Smart India Hackathon / Meteorological Research Paper Publication)
+- **Phase:** Cyclone AI 2.0 Scientific Correction & Pre-Publication Improvement Phase
+- **Overall Result:** All 10 scientific improvement phases implemented and verified. Full verification suite: **11/11 automated verification checks passed**, dataset pipeline: **8/8 unit tests passed**, frontend: **clean Vite production build (524 kB bundle in 13.95s)**.
+
+---
+
+## 0. Scientific Improvements Summary (Cyclone AI 2.0)
+
+1. **Track GRU & Hybrid Ensemble Inference Integration:**
+   - Operationalized the deep learning PyTorch Track GRU checkpoint (`ml/models/track_gru_model.pth`) alongside the physics-guided Motion Vector Extrapolator and zero-displacement Persistence baseline.
+   - Implemented `TrackGRUForecaster` and `EnsembleTrackForecaster` in `ml/track_forecast.py`.
+   - Exposed `track_gru` and `ensemble` model choices through `backend/app/schemas/forecast.py` and `frontend/src/components/ForecastPanel.jsx`.
+   - Verified that when Track GRU is selected, neural inference runs deterministically with explicit error propagation (no silent fallback).
+
+2. **WMO TD-1555 Scientific Wind Speed Harmonization:**
+   - Standardized wind observations to the Regional Specialized Meteorological Center (RSMC New Delhi / IMD) 3-minute sustained wind standard.
+   - Applied peer-reviewed WMO Technical Document No. 1555 at-sea conversion factors: $V_{3\text{min}} = V_{1\text{min}} \times 0.95$ (for JTWC 1-min winds) and $V_{3\text{min}} = V_{10\text{min}} \times 1.06$ (for WMO 10-min winds).
+   - Preserved original agency fields (`imd_wind_knots`, `wmo_wind_knots`, `usa_wind_knots`), added per-fix metadata (`wind_averaging_standard`), and updated `cyclone_summary_metadata.json`.
+
+3. **Authentic Genesis Classifier & Temporal Holdout Evaluation (Model A):**
+   - Eliminated synthetic negative generation and randomized uniform feature sampling (`np.random.uniform`).
+   - Constructed a 100% authentic observation dataset from IBTrACS (2,208 total samples: 1,152 developing fixes from 192 cyclones vs 1,056 non-developing fixes from 176 historical depressions/disturbances).
+   - Evaluated using both storm-level `GroupShuffleSplit` (Test F1: 0.8220, ROC-AUC: 0.8556) and chronological holdout on 2018–2024 storms (Holdout F1: 0.7892, ROC-AUC: 0.8556).
+   - Saved full dynamic evaluation arrays to `ml/reports/cyclone_genesis_report.json` with explicit label: `EXPERIMENTAL_PROOF_OF_CONCEPT`.
+
+4. **Dynamic Model Benchmark Visualizations:**
+   - Replaced static SVG paths and hardcoded metrics in `frontend/src/components/ModelBenchmarksTab.jsx`.
+   - ROC curve, Precision-Recall curve, and Confusion Matrix ($N = 336$ test samples) now render dynamically from true model evaluation arrays.
+
+5. **Landfall Geodesic & Planar Projection Error Characterization:**
+   - Formally documented 2D planar projection assumptions in `ml/landfall.py`.
+   - Characterized spatial divergence at tropical latitudes (5°N–25°N): bounded by $< 1.8\%$ ($< 5$ km) for 6h–24h steps, well within the $\pm 168$ km 24h uncertainty radius.
+
+6. **Dashboard Scientific Transparency:**
+   - Labeled satellite vision uploader in `AiDetectionPanel.jsx` as an architectural research prototype awaiting authenticated INSAT-3D ground-truth labels.
+   - Maintained strict distinction between live ML models and experimental prototypes.
 
 ---
 

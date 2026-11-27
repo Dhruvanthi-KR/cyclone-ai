@@ -305,6 +305,138 @@ def __getattr__(name: str):
     raise AttributeError(f"module '{__name__}' has no attribute '{name}'")
 
 
+class TrackGRUForecaster:
+    """
+    Deep learning sequence forecaster using the trained 2-layer PyTorch Track GRU.
+    Predicts multi-horizon non-linear trajectory offsets for +24h, +48h, and +72h,
+    with kinematic intermediate interpolation for +6h and +12h.
+    """
+
+    def __init__(self, model_path: Optional[Path] = None, device: Optional[str] = None):
+        self.model_path = Path(model_path or MODEL_PATH)
+        self.device = device or config.device
+        self._model = None
+
+    def _load_model(self):
+        if self._model is not None:
+            return self._model
+        if not self.model_path.exists():
+            raise FileNotFoundError(
+                f"Track GRU checkpoint not found at: {self.model_path}. "
+                "Please train the model first using: python ml/track_forecast.py"
+            )
+        _define_neural_components()
+        import torch
+        TrackGRUNetwork = globals()["TrackGRUNetwork"]
+        ckpt = torch.load(self.model_path, map_location=self.device, weights_only=False)
+        in_feat = ckpt.get("input_features", 5)
+        hidden_dim = ckpt.get("hidden_dim", 64)
+        num_layers = ckpt.get("num_layers", 2)
+        model = TrackGRUNetwork(in_features=in_feat, hidden_dim=hidden_dim, num_layers=num_layers)
+        model.load_state_dict(ckpt["state_dict"])
+        model.to(self.device)
+        model.eval()
+        self._model = model
+        return self._model
+
+    def predict(
+        self,
+        history: List[Dict[str, Any]],
+        horizons: List[int] = [6, 12, 24, 48, 72]
+    ) -> Dict[int, Tuple[float, float]]:
+        if len(history) < 2:
+            curr = history[-1]
+            return {h: (curr["latitude"], curr["longitude"]) for h in horizons}
+
+        model = self._load_model()
+        import torch
+
+        curr = history[-1]
+        c_lat = float(curr["latitude"])
+        c_lon = float(curr["longitude"])
+
+        feat_seq = []
+        for step in history:
+            s_lat = float(step["latitude"])
+            s_lon = float(step["longitude"])
+            dt_h = float(step.get("dt_hours", 0.0))
+            w_kts = float(step.get("wind_speed_knots", 35.0) or 35.0)
+            p_hpa = float(step.get("central_pressure_hpa", 1000.0) or 1000.0)
+            feat_seq.append([
+                s_lat - c_lat,
+                longitude_diff(s_lon, c_lon),
+                dt_h / 24.0,
+                (w_kts - 50.0) / 30.0,
+                (p_hpa - 1000.0) / 30.0
+            ])
+
+        tensor_in = torch.tensor([feat_seq], dtype=torch.float32).to(self.device)
+        with torch.no_grad():
+            out_offsets = model(tensor_in).squeeze(0).cpu().numpy()
+
+        dlat_24, dlon_24 = float(out_offsets[0]), float(out_offsets[1])
+        dlat_48, dlon_48 = float(out_offsets[2]), float(out_offsets[3])
+        dlat_72, dlon_72 = float(out_offsets[4]), float(out_offsets[5])
+
+        preds = {}
+        for h in horizons:
+            if h == 6:
+                pred_lat = c_lat + 0.25 * dlat_24
+                pred_lon = c_lon + 0.25 * dlon_24
+            elif h == 12:
+                pred_lat = c_lat + 0.50 * dlat_24
+                pred_lon = c_lon + 0.50 * dlon_24
+            elif h == 24:
+                pred_lat = c_lat + dlat_24
+                pred_lon = c_lon + dlon_24
+            elif h == 48:
+                pred_lat = c_lat + dlat_48
+                pred_lon = c_lon + dlon_48
+            elif h == 72:
+                pred_lat = c_lat + dlat_72
+                pred_lon = c_lon + dlon_72
+            else:
+                ratio = h / 24.0
+                pred_lat = c_lat + ratio * dlat_24
+                pred_lon = c_lon + ratio * dlon_24
+
+            pred_lat = max(0.0, min(36.0, round(pred_lat, 2)))
+            pred_lon = normalize_longitude(round(pred_lon, 2))
+            preds[h] = (pred_lat, pred_lon)
+
+        return preds
+
+
+class EnsembleTrackForecaster:
+    """
+    Hybrid ensemble forecaster combining the physics-informed Motion Vector Extrapolator (50%)
+    and the deep learning Track GRU sequence model (50%) for balanced operational guidance.
+    """
+
+    def __init__(
+        self,
+        gru_forecaster: Optional[TrackGRUForecaster] = None,
+        vector_forecaster: Optional[MotionVectorForecaster] = None
+    ):
+        self.gru = gru_forecaster or TrackGRUForecaster()
+        self.vector = vector_forecaster or MotionVectorForecaster()
+
+    def predict(
+        self,
+        history: List[Dict[str, Any]],
+        horizons: List[int] = [6, 12, 24, 48, 72]
+    ) -> Dict[int, Tuple[float, float]]:
+        p_vec = self.vector.predict(history, horizons)
+        p_gru = self.gru.predict(history, horizons)
+        preds = {}
+        for h in horizons:
+            lat_ens = round(0.5 * p_vec[h][0] + 0.5 * p_gru[h][0], 2)
+            dlon = longitude_diff(p_gru[h][1], p_vec[h][1])
+            lon_ens = normalize_longitude(round(p_vec[h][1] + 0.5 * dlon, 2))
+            preds[h] = (lat_ens, lon_ens)
+        return preds
+
+
 def train_track_gru(
     train_samples: List[Dict[str, Any]],
     val_samples: List[Dict[str, Any]],
@@ -635,6 +767,10 @@ def forecast_cyclone_track(
     # Select forecaster
     if model_type == "persistence":
         forecaster = PersistenceForecaster()
+    elif model_type in ("track_gru", "gru"):
+        forecaster = TrackGRUForecaster()
+    elif model_type in ("ensemble", "hybrid"):
+        forecaster = EnsembleTrackForecaster()
     else:
         forecaster = MotionVectorForecaster()
 

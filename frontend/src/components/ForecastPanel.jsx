@@ -461,6 +461,8 @@ export default function ForecastPanel({
                     }}
                   >
                     <option value="motion_vector">Motion Vector (Physics-guided Coriolis)</option>
+                    <option value="track_gru">Track GRU (Deep Recurrent Neural Net)</option>
+                    <option value="ensemble">Hybrid Ensemble (Physics + Track GRU)</option>
                     <option value="persistence">Persistence Baseline</option>
                   </select>
 
@@ -583,7 +585,9 @@ export default function ForecastPanel({
                   }}
                 >
                   <option value="motion_vector">Motion Vector Extrapolator (Physics-guided Coriolis acceleration)</option>
-                  <option value="persistence">Persistence Baseline (Stationary test)</option>
+                  <option value="track_gru">Track GRU Sequence Model (Deep Recurrent Neural Network)</option>
+                  <option value="ensemble">Hybrid Ensemble (50% Physics-Guided + 50% Track GRU)</option>
+                  <option value="persistence">Persistence Baseline (Zero-displacement control)</option>
                 </select>
               </div>
 

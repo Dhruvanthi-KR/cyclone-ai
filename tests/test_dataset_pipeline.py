@@ -97,10 +97,12 @@ class TestTrackDataParsing:
         assert amphan["wind_speed_kmh"] == round(130.0 * 1.852, 1)
         assert amphan["imd_category"] == "Super Cyclonic Storm (SuCS)"
 
-        # Record 2 check: Missing IMD/WMO wind falls back to USA_WIND (120)
+        # Record 2 check: Missing IMD/WMO wind harmonized from USA_WIND (120 kts 1-min -> 114 kts 3-min via WMO TD-1555 0.95 factor)
         amphan_t2 = df[df["storm_name"] == "AMPHAN"].iloc[1]
-        assert amphan_t2["wind_speed_knots"] == 120.0
+        assert amphan_t2["usa_wind_knots"] == 120.0
+        assert amphan_t2["wind_speed_knots"] == 114.0
         assert amphan_t2["primary_wind_source"] == "JTWC (USA)"
+        assert "WMO TD-1555" in amphan_t2["wind_averaging_standard"]
 
         # Record 3 check: Missing wind values correctly converted to NaN / Unknown
         unnamed = df[df["storm_name"] == "UNNAMED"].iloc[0]
