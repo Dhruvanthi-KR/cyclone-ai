@@ -35,6 +35,7 @@ frontend/.env
 # Large Datasets & Raw Satellite Feeds
 datasets/raw/
 datasets/processed/*.csv
+!datasets/processed/cyclones_modern_satellite_era.csv
 datasets/satellite/raw/
 datasets/satellite/processed/
 backend/data/cache/
@@ -60,6 +61,13 @@ ml/checkpoints/*
 *.h5
 *.bin
 *.safetensors
+
+# Production Model Artifacts Whitelist (Allow ONLY verified production models)
+!ml/models/
+!ml/models/wind_intensity_model.pkl
+!ml/models/cyclone_genesis_model.pkl
+!ml/models/multi_lead_intensity_model.pkl
+!ml/models/track_gru_model.pth
 
 # Pre-regeneration and baseline backups
 backups/

@@ -24,10 +24,11 @@ app = FastAPI(
     redoc_url="/redoc"
 )
 
-# Configure CORS for local Vite frontend
+# Configure CORS for local Vite frontend and remote Vercel deployments
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.CORS_ORIGINS,
+    allow_origin_regex=settings.CORS_ORIGIN_REGEX,
     allow_credentials=True,
     allow_methods=["GET", "POST", "OPTIONS"],
     allow_headers=["*"],
