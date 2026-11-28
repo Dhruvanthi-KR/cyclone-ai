@@ -165,7 +165,7 @@ Open **two separate Windows PowerShell terminals** in the project directory:
 
 ### Terminal 1: Launch the FastAPI Backend
 ```powershell
-cd c:\Users\dhruv\OneDrive\Documents\cyclone-ai
+cd cyclone-ai
 .\backend\.venv\Scripts\Activate.ps1
 cd backend
 python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
@@ -175,14 +175,14 @@ python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
 
 ### Terminal 2: Launch the React Frontend
 ```powershell
-cd c:\Users\dhruv\OneDrive\Documents\cyclone-ai\frontend
+cd cyclone-ai\frontend
 npm run dev
 ```
 - Open browser at: [http://127.0.0.1:5173](http://127.0.0.1:5173)
 
 ### Run the Full 53-Test Automated Suite
 ```powershell
-cd c:\Users\dhruv\OneDrive\Documents\cyclone-ai
+cd cyclone-ai
 .\backend\.venv\Scripts\python.exe -m pytest tests/ -v
 ```
 

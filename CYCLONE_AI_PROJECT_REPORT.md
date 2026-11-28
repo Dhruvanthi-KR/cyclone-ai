@@ -328,7 +328,7 @@ The automated test suite runs via Pytest across 6 specialized test modules:
 ```text
 ============================= test session starts =============================
 platform win32 -- Python 3.13.2, pytest-8.4.2, pluggy-1.7.0 -- backend\.venv\Scripts\python.exe
-rootdir: C:\Users\dhruv\OneDrive\Documents\cyclone-ai
+rootdir: cyclone-ai
 configfile: pytest.ini
 collected 53 items
 
@@ -431,7 +431,7 @@ To launch and run the Cyclone AI project locally:
 
 ### Step 1: Start the Backend (Terminal 1)
 ```powershell
-cd c:\Users\dhruv\OneDrive\Documents\cyclone-ai
+cd cyclone-ai
 .\backend\.venv\Scripts\Activate.ps1
 cd backend
 python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
@@ -441,14 +441,14 @@ python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
 
 ### Step 2: Start the Frontend (Terminal 2)
 ```powershell
-cd c:\Users\dhruv\OneDrive\Documents\cyclone-ai\frontend
+cd cyclone-ai\frontend
 npm run dev
 ```
 - Frontend Dashboard: [http://127.0.0.1:5173](http://127.0.0.1:5173)
 
 ### Step 3: Run the Complete Automated Test Suite
 ```powershell
-cd c:\Users\dhruv\OneDrive\Documents\cyclone-ai
+cd cyclone-ai
 .\backend\.venv\Scripts\python.exe -m pytest tests/ -v
 ```
 *(Expected: 53 passed in ~8 seconds)*

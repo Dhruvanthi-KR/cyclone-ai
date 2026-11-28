@@ -1,7 +1,7 @@
 {
   "task": "Model B: Multi-Lead Cyclone Intensity Forecasting",
   "problem_statement": "SIH26070 - Cyclone AI 2.0",
-  "dataset_source": "C:\\Users\\dhruv\\OneDrive\\Documents\\cyclone-ai\\datasets\\processed\\cyclones_modern_satellite_era.csv",
+  "dataset_source": "datasets/processed/cyclones_modern_satellite_era.csv",
   "split_method": "GroupShuffleSplit by storm_id (70% train, 15% val, 15% test). Zero storm leakage.",
   "forecast_horizons": [
     6,
@@ -16,41 +16,41 @@
       "test_sample_count": 1814,
       "models": {
         "Persistence": {
-          "mae_knots": 2.65,
-          "mae_kmh": 4.92,
-          "rmse_knots": 5.58,
-          "r2_score": 0.9179,
-          "imd_category_accuracy_pct": 76.9
+          "mae_knots": 2.63,
+          "mae_kmh": 4.87,
+          "rmse_knots": 5.51,
+          "r2_score": 0.9212,
+          "imd_category_accuracy_pct": 78.06
         },
         "Ridge Regression": {
-          "mae_knots": 3.08,
-          "mae_kmh": 5.71,
-          "rmse_knots": 5.21,
-          "r2_score": 0.9285,
-          "imd_category_accuracy_pct": 73.43
+          "mae_knots": 3.01,
+          "mae_kmh": 5.58,
+          "rmse_knots": 5.12,
+          "r2_score": 0.932,
+          "imd_category_accuracy_pct": 74.97
         },
         "Gradient Boosting": {
-          "mae_knots": 2.9,
-          "mae_kmh": 5.37,
-          "rmse_knots": 4.61,
-          "r2_score": 0.9441,
-          "imd_category_accuracy_pct": 74.59
+          "mae_knots": 2.83,
+          "mae_kmh": 5.24,
+          "rmse_knots": 4.49,
+          "r2_score": 0.9478,
+          "imd_category_accuracy_pct": 75.74
         },
         "LightGBM Regressor": {
-          "mae_knots": 2.85,
-          "mae_kmh": 5.28,
-          "rmse_knots": 4.54,
-          "r2_score": 0.9458,
-          "imd_category_accuracy_pct": 74.92
+          "mae_knots": 2.79,
+          "mae_kmh": 5.17,
+          "rmse_knots": 4.47,
+          "r2_score": 0.9481,
+          "imd_category_accuracy_pct": 76.24
         },
         "XGBoost Regressor": {
-          "mae_knots": 2.88,
-          "mae_kmh": 5.34,
-          "rmse_knots": 4.66,
-          "r2_score": 0.9428,
-          "imd_category_accuracy_pct": 74.75,
-          "pressure_mae_hpa": 1.65,
-          "pressure_rmse_hpa": 2.97
+          "mae_knots": 2.84,
+          "mae_kmh": 5.26,
+          "rmse_knots": 4.54,
+          "r2_score": 0.9465,
+          "imd_category_accuracy_pct": 75.8,
+          "pressure_mae_hpa": 1.67,
+          "pressure_rmse_hpa": 3.02
         }
       },
       "best_model": "Persistence"
@@ -60,41 +60,41 @@
       "test_sample_count": 1814,
       "models": {
         "Persistence": {
-          "mae_knots": 4.92,
-          "mae_kmh": 9.11,
-          "rmse_knots": 9.2,
-          "r2_score": 0.777,
-          "imd_category_accuracy_pct": 61.36
+          "mae_knots": 4.9,
+          "mae_kmh": 9.08,
+          "rmse_knots": 9.16,
+          "r2_score": 0.782,
+          "imd_category_accuracy_pct": 63.4
         },
         "Ridge Regression": {
-          "mae_knots": 5.36,
-          "mae_kmh": 9.92,
-          "rmse_knots": 8.42,
-          "r2_score": 0.813,
-          "imd_category_accuracy_pct": 51.76
+          "mae_knots": 5.28,
+          "mae_kmh": 9.78,
+          "rmse_knots": 8.35,
+          "r2_score": 0.819,
+          "imd_category_accuracy_pct": 53.25
         },
         "Gradient Boosting": {
-          "mae_knots": 4.74,
-          "mae_kmh": 8.77,
-          "rmse_knots": 7.07,
-          "r2_score": 0.8683,
-          "imd_category_accuracy_pct": 56.23
+          "mae_knots": 4.63,
+          "mae_kmh": 8.58,
+          "rmse_knots": 6.98,
+          "r2_score": 0.8736,
+          "imd_category_accuracy_pct": 61.96
         },
         "LightGBM Regressor": {
-          "mae_knots": 4.72,
-          "mae_kmh": 8.75,
-          "rmse_knots": 7.13,
-          "r2_score": 0.8659,
-          "imd_category_accuracy_pct": 57.22
+          "mae_knots": 4.64,
+          "mae_kmh": 8.58,
+          "rmse_knots": 7.08,
+          "r2_score": 0.8697,
+          "imd_category_accuracy_pct": 60.53
         },
         "XGBoost Regressor": {
-          "mae_knots": 4.7,
-          "mae_kmh": 8.7,
-          "rmse_knots": 7.06,
-          "r2_score": 0.8687,
-          "imd_category_accuracy_pct": 56.84,
+          "mae_knots": 4.61,
+          "mae_kmh": 8.54,
+          "rmse_knots": 6.97,
+          "r2_score": 0.8738,
+          "imd_category_accuracy_pct": 62.13,
           "pressure_mae_hpa": 2.76,
-          "pressure_rmse_hpa": 4.83
+          "pressure_rmse_hpa": 4.82
         }
       },
       "best_model": "XGBoost Regressor"
@@ -104,41 +104,41 @@
       "test_sample_count": 1814,
       "models": {
         "Persistence": {
-          "mae_knots": 8.76,
-          "mae_kmh": 16.22,
-          "rmse_knots": 14.91,
-          "r2_score": 0.4142,
-          "imd_category_accuracy_pct": 46.25
+          "mae_knots": 8.85,
+          "mae_kmh": 16.38,
+          "rmse_knots": 14.98,
+          "r2_score": 0.4174,
+          "imd_category_accuracy_pct": 47.46
         },
         "Ridge Regression": {
-          "mae_knots": 8.81,
-          "mae_kmh": 16.32,
+          "mae_knots": 8.82,
+          "mae_kmh": 16.33,
           "rmse_knots": 12.81,
-          "r2_score": 0.5679,
-          "imd_category_accuracy_pct": 38.31
+          "r2_score": 0.5734,
+          "imd_category_accuracy_pct": 38.04
         },
         "Gradient Boosting": {
-          "mae_knots": 7.06,
-          "mae_kmh": 13.07,
-          "rmse_knots": 10.4,
-          "r2_score": 0.715,
-          "imd_category_accuracy_pct": 45.31
+          "mae_knots": 7.03,
+          "mae_kmh": 13.01,
+          "rmse_knots": 10.26,
+          "r2_score": 0.7265,
+          "imd_category_accuracy_pct": 44.1
         },
         "LightGBM Regressor": {
-          "mae_knots": 7.16,
-          "mae_kmh": 13.27,
-          "rmse_knots": 10.52,
-          "r2_score": 0.7085,
-          "imd_category_accuracy_pct": 44.6
+          "mae_knots": 6.93,
+          "mae_kmh": 12.83,
+          "rmse_knots": 10.24,
+          "r2_score": 0.7274,
+          "imd_category_accuracy_pct": 44.54
         },
         "XGBoost Regressor": {
-          "mae_knots": 7.03,
-          "mae_kmh": 13.02,
-          "rmse_knots": 10.32,
-          "r2_score": 0.7193,
+          "mae_knots": 6.83,
+          "mae_kmh": 12.65,
+          "rmse_knots": 10.06,
+          "r2_score": 0.7372,
           "imd_category_accuracy_pct": 45.37,
-          "pressure_mae_hpa": 3.95,
-          "pressure_rmse_hpa": 6.9
+          "pressure_mae_hpa": 3.99,
+          "pressure_rmse_hpa": 6.92
         }
       },
       "best_model": "XGBoost Regressor"
@@ -148,41 +148,41 @@
       "test_sample_count": 1422,
       "models": {
         "Persistence": {
-          "mae_knots": 13.77,
-          "mae_kmh": 25.5,
-          "rmse_knots": 21.08,
-          "r2_score": 0.0054,
-          "imd_category_accuracy_pct": 30.59
+          "mae_knots": 13.9,
+          "mae_kmh": 25.74,
+          "rmse_knots": 21.17,
+          "r2_score": 0.012,
+          "imd_category_accuracy_pct": 32.35
         },
         "Ridge Regression": {
-          "mae_knots": 12.78,
-          "mae_kmh": 23.67,
-          "rmse_knots": 17.24,
-          "r2_score": 0.3348,
-          "imd_category_accuracy_pct": 30.38
+          "mae_knots": 12.83,
+          "mae_kmh": 23.75,
+          "rmse_knots": 17.28,
+          "r2_score": 0.342,
+          "imd_category_accuracy_pct": 28.69
         },
         "Gradient Boosting": {
-          "mae_knots": 11.75,
-          "mae_kmh": 21.76,
-          "rmse_knots": 15.96,
-          "r2_score": 0.4302,
-          "imd_category_accuracy_pct": 31.43
+          "mae_knots": 11.53,
+          "mae_kmh": 21.35,
+          "rmse_knots": 15.71,
+          "r2_score": 0.456,
+          "imd_category_accuracy_pct": 32.91
         },
         "LightGBM Regressor": {
-          "mae_knots": 11.97,
-          "mae_kmh": 22.16,
-          "rmse_knots": 16.36,
-          "r2_score": 0.4015,
-          "imd_category_accuracy_pct": 29.75
+          "mae_knots": 11.92,
+          "mae_kmh": 22.08,
+          "rmse_knots": 16.16,
+          "r2_score": 0.4242,
+          "imd_category_accuracy_pct": 29.04
         },
         "XGBoost Regressor": {
-          "mae_knots": 11.46,
-          "mae_kmh": 21.23,
-          "rmse_knots": 15.59,
-          "r2_score": 0.4562,
-          "imd_category_accuracy_pct": 31.72,
-          "pressure_mae_hpa": 6.74,
-          "pressure_rmse_hpa": 10.28
+          "mae_knots": 11.38,
+          "mae_kmh": 21.08,
+          "rmse_knots": 15.57,
+          "r2_score": 0.4655,
+          "imd_category_accuracy_pct": 31.86,
+          "pressure_mae_hpa": 6.76,
+          "pressure_rmse_hpa": 10.33
         }
       },
       "best_model": "XGBoost Regressor"
@@ -192,44 +192,44 @@
       "test_sample_count": 1089,
       "models": {
         "Persistence": {
-          "mae_knots": 16.68,
-          "mae_kmh": 30.89,
-          "rmse_knots": 25.12,
-          "r2_score": -0.2485,
-          "imd_category_accuracy_pct": 22.96
+          "mae_knots": 16.84,
+          "mae_kmh": 31.2,
+          "rmse_knots": 25.28,
+          "r2_score": -0.2432,
+          "imd_category_accuracy_pct": 25.71
         },
         "Ridge Regression": {
-          "mae_knots": 15.14,
-          "mae_kmh": 28.04,
-          "rmse_knots": 19.8,
-          "r2_score": 0.2243,
-          "imd_category_accuracy_pct": 23.23
+          "mae_knots": 15.26,
+          "mae_kmh": 28.26,
+          "rmse_knots": 19.91,
+          "r2_score": 0.2289,
+          "imd_category_accuracy_pct": 22.87
         },
         "Gradient Boosting": {
-          "mae_knots": 14.76,
-          "mae_kmh": 27.34,
-          "rmse_knots": 20.06,
-          "r2_score": 0.2038,
-          "imd_category_accuracy_pct": 24.52
+          "mae_knots": 14.43,
+          "mae_kmh": 26.72,
+          "rmse_knots": 19.57,
+          "r2_score": 0.2551,
+          "imd_category_accuracy_pct": 27.0
         },
         "LightGBM Regressor": {
-          "mae_knots": 14.31,
-          "mae_kmh": 26.51,
-          "rmse_knots": 19.29,
-          "r2_score": 0.2638,
-          "imd_category_accuracy_pct": 28.65
+          "mae_knots": 14.79,
+          "mae_kmh": 27.4,
+          "rmse_knots": 19.79,
+          "r2_score": 0.2382,
+          "imd_category_accuracy_pct": 25.25
         },
         "XGBoost Regressor": {
-          "mae_knots": 14.54,
-          "mae_kmh": 26.92,
-          "rmse_knots": 19.8,
-          "r2_score": 0.2249,
-          "imd_category_accuracy_pct": 25.8,
-          "pressure_mae_hpa": 8.38,
-          "pressure_rmse_hpa": 12.45
+          "mae_knots": 14.57,
+          "mae_kmh": 26.98,
+          "rmse_knots": 19.85,
+          "r2_score": 0.2332,
+          "imd_category_accuracy_pct": 26.35,
+          "pressure_mae_hpa": 8.39,
+          "pressure_rmse_hpa": 12.38
         }
       },
-      "best_model": "LightGBM Regressor"
+      "best_model": "Gradient Boosting"
     }
   },
   "notes": "Multi-lead intensity models forecast sustained surface wind speed and central pressure evolution across 6h, 12h, 24h, 48h, and 72h lead times. Preserves and extends the earlier single-step spatial synoptic baseline."

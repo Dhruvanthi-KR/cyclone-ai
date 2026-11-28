@@ -1,0 +1,283 @@
+{
+  "evaluation_title": "Official 49 Pure Held-Out Test Storms Track Evaluation",
+  "problem_statement": "SIH26070 - Cyclone AI 2.0",
+  "methodology": "GroupShuffleSplit official test partition (random_state=42, zero overlap with train/val), evaluated on Persistence, Motion Vector, Track GRU, and Hybrid Ensemble",
+  "total_test_storms": 49,
+  "total_test_cases": 1640,
+  "test_storm_ids": [
+    "1990272N11121",
+    "1990348N04087",
+    "1992265N18099",
+    "1992354N03075",
+    "1994157N17074",
+    "1994317N07070",
+    "1995128N15082",
+    "1996122N08092",
+    "1996163N08088",
+    "1996306N15097",
+    "1998285N14068",
+    "1998299N11090",
+    "1999219N21089",
+    "1999288N15093",
+    "2000331N09092",
+    "2002126N09068",
+    "2002327N10089",
+    "2003279N17084",
+    "2003295N09101",
+    "2005257N20069",
+    "2005324N08085",
+    "2005338N09093",
+    "2006241N20088",
+    "2007178N18089",
+    "2008157N16066",
+    "2008329N09082",
+    "2009104N13088",
+    "2009247N19089",
+    "2009344N06085",
+    "2010137N10090",
+    "2013130N04093",
+    "2013305N07141",
+    "2014003N08086",
+    "2015191N23085",
+    "2016341N08092",
+    "2017333N06082",
+    "2018279N11069",
+    "2018365N08115",
+    "2019218N21088",
+    "2019273N23070",
+    "2020327N08086",
+    "2020353N06129",
+    "2022079N10093",
+    "2022356N09085",
+    "2023317N10094",
+    "2024216N24085",
+    "2024255N24080",
+    "2025266N11137",
+    "2025275N22068"
+  ],
+  "horizon_metrics": {
+    "24h": {
+      "sample_count": 1640,
+      "Persistence": {
+        "mae_km": 355.3,
+        "median_km": 325.0,
+        "p25_km": 235.2,
+        "p75_km": 457.9,
+        "p90_km": 597.2,
+        "std_km": 166.3
+      },
+      "Motion Vector": {
+        "mae_km": 172.0,
+        "median_km": 151.2,
+        "p25_km": 92.7,
+        "p75_km": 226.8,
+        "p90_km": 312.5,
+        "std_km": 110.2
+      },
+      "Track GRU": {
+        "mae_km": 159.2,
+        "median_km": 140.7,
+        "p25_km": 80.8,
+        "p75_km": 217.5,
+        "p90_km": 296.7,
+        "std_km": 103.0
+      },
+      "Hybrid Ensemble": {
+        "mae_km": 155.3,
+        "median_km": 135.6,
+        "p25_km": 84.4,
+        "p75_km": 206.3,
+        "p90_km": 286.6,
+        "std_km": 97.2
+      }
+    },
+    "48h": {
+      "sample_count": 1261,
+      "Persistence": {
+        "mae_km": 693.0,
+        "median_km": 642.6,
+        "p25_km": 453.9,
+        "p75_km": 869.0,
+        "p90_km": 1161.4,
+        "std_km": 316.1
+      },
+      "Motion Vector": {
+        "mae_km": 374.0,
+        "median_km": 333.9,
+        "p25_km": 205.8,
+        "p75_km": 506.3,
+        "p90_km": 673.8,
+        "std_km": 230.6
+      },
+      "Track GRU": {
+        "mae_km": 336.0,
+        "median_km": 302.2,
+        "p25_km": 186.2,
+        "p75_km": 439.3,
+        "p90_km": 604.5,
+        "std_km": 203.0
+      },
+      "Hybrid Ensemble": {
+        "mae_km": 335.4,
+        "median_km": 302.1,
+        "p25_km": 186.7,
+        "p75_km": 448.5,
+        "p90_km": 592.6,
+        "std_km": 200.3
+      }
+    },
+    "72h": {
+      "sample_count": 937,
+      "Persistence": {
+        "mae_km": 1028.0,
+        "median_km": 948.3,
+        "p25_km": 659.0,
+        "p75_km": 1263.2,
+        "p90_km": 1717.6,
+        "std_km": 466.9
+      },
+      "Motion Vector": {
+        "mae_km": 611.7,
+        "median_km": 543.0,
+        "p25_km": 339.1,
+        "p75_km": 813.2,
+        "p90_km": 1097.6,
+        "std_km": 370.2
+      },
+      "Track GRU": {
+        "mae_km": 521.8,
+        "median_km": 457.1,
+        "p25_km": 300.3,
+        "p75_km": 680.0,
+        "p90_km": 929.3,
+        "std_km": 310.4
+      },
+      "Hybrid Ensemble": {
+        "mae_km": 534.5,
+        "median_km": 472.8,
+        "p25_km": 311.0,
+        "p75_km": 714.5,
+        "p90_km": 952.4,
+        "std_km": 317.5
+      }
+    }
+  },
+  "storm_distributions": {
+    "Persistence": {
+      "24h": {
+        "evaluated_storms": 49,
+        "min_storm_mean_km": 85.8,
+        "p25_storm_mean_km": 269.7,
+        "median_storm_mean_km": 346.6,
+        "p75_storm_mean_km": 407.1,
+        "max_storm_mean_km": 625.9,
+        "mean_of_storm_means_km": 336.3
+      },
+      "48h": {
+        "evaluated_storms": 43,
+        "min_storm_mean_km": 152.1,
+        "p25_storm_mean_km": 498.4,
+        "median_storm_mean_km": 665.6,
+        "p75_storm_mean_km": 777.3,
+        "max_storm_mean_km": 1282.4,
+        "mean_of_storm_means_km": 640.5
+      },
+      "72h": {
+        "evaluated_storms": 34,
+        "min_storm_mean_km": 401.8,
+        "p25_storm_mean_km": 678.7,
+        "median_storm_mean_km": 926.4,
+        "p75_storm_mean_km": 1121.5,
+        "max_storm_mean_km": 1986.4,
+        "mean_of_storm_means_km": 932.9
+      }
+    },
+    "Motion Vector": {
+      "24h": {
+        "evaluated_storms": 49,
+        "min_storm_mean_km": 84.6,
+        "p25_storm_mean_km": 145.3,
+        "median_storm_mean_km": 180.5,
+        "p75_storm_mean_km": 226.8,
+        "max_storm_mean_km": 385.5,
+        "mean_of_storm_means_km": 200.3
+      },
+      "48h": {
+        "evaluated_storms": 43,
+        "min_storm_mean_km": 171.9,
+        "p25_storm_mean_km": 312.2,
+        "median_storm_mean_km": 399.6,
+        "p75_storm_mean_km": 475.4,
+        "max_storm_mean_km": 859.5,
+        "mean_of_storm_means_km": 428.0
+      },
+      "72h": {
+        "evaluated_storms": 34,
+        "min_storm_mean_km": 247.8,
+        "p25_storm_mean_km": 439.0,
+        "median_storm_mean_km": 631.8,
+        "p75_storm_mean_km": 770.5,
+        "max_storm_mean_km": 1613.3,
+        "mean_of_storm_means_km": 658.8
+      }
+    },
+    "Track GRU": {
+      "24h": {
+        "evaluated_storms": 49,
+        "min_storm_mean_km": 90.0,
+        "p25_storm_mean_km": 130.2,
+        "median_storm_mean_km": 158.3,
+        "p75_storm_mean_km": 211.7,
+        "max_storm_mean_km": 325.0,
+        "mean_of_storm_means_km": 173.8
+      },
+      "48h": {
+        "evaluated_storms": 43,
+        "min_storm_mean_km": 152.7,
+        "p25_storm_mean_km": 274.3,
+        "median_storm_mean_km": 336.7,
+        "p75_storm_mean_km": 425.0,
+        "max_storm_mean_km": 667.5,
+        "mean_of_storm_means_km": 361.3
+      },
+      "72h": {
+        "evaluated_storms": 34,
+        "min_storm_mean_km": 158.3,
+        "p25_storm_mean_km": 404.8,
+        "median_storm_mean_km": 491.7,
+        "p75_storm_mean_km": 616.7,
+        "max_storm_mean_km": 1202.3,
+        "mean_of_storm_means_km": 538.1
+      }
+    },
+    "Hybrid Ensemble": {
+      "24h": {
+        "evaluated_storms": 49,
+        "min_storm_mean_km": 85.9,
+        "p25_storm_mean_km": 131.2,
+        "median_storm_mean_km": 162.4,
+        "p75_storm_mean_km": 226.5,
+        "max_storm_mean_km": 347.9,
+        "mean_of_storm_means_km": 177.1
+      },
+      "48h": {
+        "evaluated_storms": 43,
+        "min_storm_mean_km": 157.4,
+        "p25_storm_mean_km": 284.3,
+        "median_storm_mean_km": 350.2,
+        "p75_storm_mean_km": 445.5,
+        "max_storm_mean_km": 728.9,
+        "mean_of_storm_means_km": 377.7
+      },
+      "72h": {
+        "evaluated_storms": 34,
+        "min_storm_mean_km": 200.5,
+        "p25_storm_mean_km": 400.1,
+        "median_storm_mean_km": 541.8,
+        "p75_storm_mean_km": 657.7,
+        "max_storm_mean_km": 1384.0,
+        "mean_of_storm_means_km": 566.7
+      }
+    }
+  }
+}

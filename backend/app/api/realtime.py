@@ -367,6 +367,12 @@ async def get_models_performance():
         with open(trk_rep, "r", encoding="utf-8") as f:
             perf["model_c_track_forecasting"] = json.load(f)
 
+    # 5. Comprehensive Multi-Horizon Track Benchmark (Model C across 49 pure held-out test storms)
+    comp_trk_rep = config.reports_dir / "comprehensive_track_benchmark.json"
+    if comp_trk_rep.exists():
+        with open(comp_trk_rep, "r", encoding="utf-8") as f:
+            perf["model_c_comprehensive_benchmark"] = json.load(f)
+
     return {
         "status": "success",
         "system": "Cyclone AI 2.0 Comprehensive Model Evaluation",

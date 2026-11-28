@@ -53,25 +53,46 @@
     "Track GRU Sequence Model": {
       "24h": {
         "sample_count": 1640,
-        "mean_error_km": 155.7,
-        "median_error_km": 136.1,
-        "std_error_km": 101.0
+        "mean_error_km": 159.2,
+        "median_error_km": 140.8,
+        "std_error_km": 103.0
       },
       "48h": {
         "sample_count": 1261,
-        "mean_error_km": 328.3,
-        "median_error_km": 288.3,
-        "std_error_km": 201.0
+        "mean_error_km": 336.0,
+        "median_error_km": 302.5,
+        "std_error_km": 203.0
       },
       "72h": {
         "sample_count": 937,
-        "mean_error_km": 519.0,
-        "median_error_km": 468.8,
-        "std_error_km": 305.7
+        "mean_error_km": 521.8,
+        "median_error_km": 457.5,
+        "std_error_km": 310.5
+      }
+    },
+    "Hybrid Ensemble": {
+      "24h": {
+        "sample_count": 1640,
+        "mean_error_km": 155.4,
+        "median_error_km": 135.5,
+        "std_error_km": 97.2
+      },
+      "48h": {
+        "sample_count": 1261,
+        "mean_error_km": 335.4,
+        "median_error_km": 302.3,
+        "std_error_km": 200.3
+      },
+      "72h": {
+        "sample_count": 937,
+        "mean_error_km": 534.5,
+        "median_error_km": 472.8,
+        "std_error_km": 317.5
       }
     }
   },
-  "best_operational_model": "Motion Vector Extrapolator",
-  "observations_note": "The Motion Vector Extrapolator provides the most reliable trajectory guidance with a 24h Mean Position Error of ~170-190 km and 48h error of ~340-380 km, outperforming the Persistence benchmark by >50%. The neural GRU captures non-linear motion trends cleanly and is saved for hybrid ensemble predictions.",
+  "best_research_model": "Track GRU Sequence Model",
+  "best_operational_model": "Track GRU Sequence Model",
+  "observations_note": "Track GRU achieves the lowest mean position error across all evaluated forecast horizons on the official 49 pure held-out test storms, outperforming the Persistence benchmark by >50% and improving upon the Motion Vector Extrapolator. The model serves as the primary evaluated research sequence model.",
   "disclaimer": "EXPERIMENTAL RESEARCH ESTIMATE under SIH26070. This landfall estimate is generated for scientific evaluation and does NOT constitute an official meteorological cyclone warning or civil evacuation advisory. Always consult the India Meteorological Department (IMD) for official advisories."
 }

@@ -1,7 +1,7 @@
 {
   "task": "Task 3: Historical Cyclone Wind-Intensity Estimation",
   "problem_statement": "SIH26070",
-  "dataset_source": "C:\\Users\\dhruv\\OneDrive\\Documents\\cyclone-ai\\datasets\\processed\\cyclones_modern_satellite_era.csv",
+  "dataset_source": "datasets/processed/cyclones_modern_satellite_era.csv",
   "split_method": "GroupShuffleSplit by storm_id (70% train, 15% val, 15% test)",
   "total_usable_samples": 11384,
   "total_unique_storms": 350,
@@ -20,47 +20,47 @@
   "results": {
     "Dummy (Mean Baseline)": {
       "validation": {
-        "mae_knots": 12.09,
-        "rmse_knots": 18.02,
-        "r2_score": -0.0038,
-        "mae_kmh": 22.4
+        "mae_knots": 12.11,
+        "rmse_knots": 18.09,
+        "r2_score": -0.0036,
+        "mae_kmh": 22.43
       },
       "test": {
-        "mae_knots": 14.3,
-        "rmse_knots": 20.9,
-        "r2_score": -0.0113,
-        "mae_kmh": 26.48,
-        "imd_category_accuracy": 17.21
+        "mae_knots": 14.31,
+        "rmse_knots": 20.85,
+        "r2_score": -0.0108,
+        "mae_kmh": 26.5,
+        "imd_category_accuracy": 15.64
       }
     },
     "Ridge Linear Regression": {
       "validation": {
-        "mae_knots": 6.37,
-        "rmse_knots": 7.87,
-        "r2_score": 0.8085,
-        "mae_kmh": 11.8
+        "mae_knots": 6.41,
+        "rmse_knots": 7.91,
+        "r2_score": 0.8081,
+        "mae_kmh": 11.87
       },
       "test": {
-        "mae_knots": 5.62,
-        "rmse_knots": 7.34,
-        "r2_score": 0.8751,
-        "mae_kmh": 10.41,
-        "imd_category_accuracy": 51.28
+        "mae_knots": 5.66,
+        "rmse_knots": 7.38,
+        "r2_score": 0.8733,
+        "mae_kmh": 10.47,
+        "imd_category_accuracy": 51.05
       }
     },
     "Gradient Boosting Regressor": {
       "validation": {
-        "mae_knots": 4.55,
-        "rmse_knots": 5.97,
-        "r2_score": 0.8899,
-        "mae_kmh": 8.44
+        "mae_knots": 4.62,
+        "rmse_knots": 6.03,
+        "r2_score": 0.8887,
+        "mae_kmh": 8.56
       },
       "test": {
-        "mae_knots": 4.01,
-        "rmse_knots": 5.34,
-        "r2_score": 0.934,
-        "mae_kmh": 7.44,
-        "imd_category_accuracy": 63.07
+        "mae_knots": 3.99,
+        "rmse_knots": 5.29,
+        "r2_score": 0.935,
+        "mae_kmh": 7.38,
+        "imd_category_accuracy": 64.88
       }
     }
   },

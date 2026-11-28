@@ -51,11 +51,12 @@
     "methodology_reference": "WMO Technical Document No. 1555 (Harper, Kepert, & Ginger, 2010)",
     "conversion_ratios": {
       "JTWC_1min_to_IMD_3min": 0.95,
-      "WMO_10min_to_IMD_3min": 1.06
+      "WMO_NI_to_IMD_3min": 1.0
     },
+    "conversion_notes": "WMO_WIND in NI basin is verified to be 99.96% identical to NEWDELHI_WIND, representing direct IMD 3-min data rather than 10-min mean; JTWC 1-min wind is converted via 0.95 factor under open-sea 10m exposure assumptions.",
     "preserved_raw_fields": [
       "imd_wind_knots (3-min)",
-      "wmo_wind_knots (10-min)",
+      "wmo_wind_knots (direct/3-min)",
       "usa_wind_knots (1-min)"
     ]
   },
@@ -73,7 +74,7 @@
     "dist2land_km": "Distance to nearest coastline in kilometers",
     "landfall": "Landfall status (0 for exact landfall point)",
     "imd_wind_knots": "Raw 3-minute sustained maximum wind speed reported by IMD (knots)",
-    "wmo_wind_knots": "Raw 10-minute sustained maximum wind speed under WMO consensus (knots)",
+    "wmo_wind_knots": "Raw maximum sustained wind speed under WMO consensus (knots; corresponds to IMD 3-min in NI basin)",
     "usa_wind_knots": "Raw 1-minute sustained maximum wind speed reported by JTWC (knots)",
     "wind_speed_knots": "Harmonized 3-minute sustained maximum wind speed standardized via WMO TD-1555 (knots)",
     "wind_speed_kmh": "Harmonized maximum sustained wind speed (km/h)",

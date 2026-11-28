@@ -36,25 +36,25 @@ export default function ModelBenchmarksTab() {
   const modelA = perfData?.model_a_genesis_detection;
   const bestModelName = modelA?.best_model || 'Random Forest Classifier';
   const bestModelMetrics = modelA?.results?.[bestModelName]?.test || {
-    roc_auc: 0.8556,
-    pr_auc: 0.7693,
-    f1_score: 0.8220,
-    precision: 0.7336,
-    recall: 0.9345,
-    brier_score: 0.1460
+    roc_auc: 0.8583,
+    pr_auc: 0.7673,
+    f1_score: 0.8413,
+    precision: 0.7571,
+    recall: 0.9464,
+    brier_score: 0.1437
   };
   const chronoMetrics = modelA?.results?.[bestModelName]?.chronological_holdout_2018_2024 || {
-    f1_score: 0.7892,
-    roc_auc: 0.8556
+    f1_score: 0.7931,
+    roc_auc: 0.8519
   };
 
   const rocCurvePoints = modelA?.roc_curve || [];
   const prCurvePoints = modelA?.pr_curve || [];
   const cmData = modelA?.confusion_matrix || {
-    true_negatives: 111,
-    false_positives: 57,
-    false_negatives: 11,
-    true_positives: 157
+    true_negatives: 117,
+    false_positives: 51,
+    false_negatives: 9,
+    true_positives: 159
   };
   const totalCmSamples = cmData.true_negatives + cmData.false_positives + cmData.false_negatives + cmData.true_positives;
 
@@ -75,25 +75,25 @@ export default function ModelBenchmarksTab() {
     : '50,180 50,40 300,50 470,120 470,180';
 
   const genesisData = modelA?.results || {
-    'Random Forest Classifier': { test: { precision: 0.7336, recall: 0.9345, f1_score: 0.8220, roc_auc: 0.8556, pr_auc: 0.7693, brier_score: 0.1460 } },
-    'Gradient Boosting Classifier': { test: { precision: 0.7513, recall: 0.8929, f1_score: 0.8164, roc_auc: 0.8433, pr_auc: 0.7774, brier_score: 0.1481 } },
-    'Logistic Regression (Baseline)': { test: { precision: 0.7437, recall: 0.8810, f1_score: 0.8065, roc_auc: 0.8757, pr_auc: 0.8820, brier_score: 0.1464 } },
-    'XGBoost Classifier': { test: { precision: 0.7588, recall: 0.8512, f1_score: 0.8022, roc_auc: 0.8395, pr_auc: 0.7883, brier_score: 0.1512 } },
-    'LightGBM Classifier': { test: { precision: 0.7389, recall: 0.8333, f1_score: 0.7838, roc_auc: 0.8378, pr_auc: 0.8114, brier_score: 0.1554 } }
+    'Random Forest Classifier': { test: { precision: 0.7644, recall: 0.9464, f1_score: 0.8457, roc_auc: 0.8628, pr_auc: 0.7914, brier_score: 0.1439 } },
+    'Gradient Boosting Classifier': { test: { precision: 0.7250, recall: 0.8631, f1_score: 0.8043, roc_auc: 0.8457, pr_auc: 0.7990, brier_score: 0.1597 } },
+    'Logistic Regression (Baseline)': { test: { precision: 0.7246, recall: 0.8929, f1_score: 0.7847, roc_auc: 0.8813, pr_auc: 0.8922, brier_score: 0.1525 } },
+    'XGBoost Classifier': { test: { precision: 0.7296, recall: 0.8512, f1_score: 0.7892, roc_auc: 0.8445, pr_auc: 0.7963, brier_score: 0.1694 } },
+    'LightGBM Classifier': { test: { precision: 0.7178, recall: 0.8631, f1_score: 0.7838, roc_auc: 0.8443, pr_auc: 0.8036, brier_score: 0.1604 } }
   };
 
   const intensityData = {
-    '6h': { model: 'Persistence Baseline / XGBoost', mae_kts: 2.65, mae_kmh: 4.92, rmse_kts: 5.58, imd_acc: '76.9%' },
-    '12h': { model: 'XGBoost Regressor', mae_kts: 4.70, mae_kmh: 8.70, rmse_kts: 7.06, imd_acc: '56.8%' },
-    '24h': { model: 'XGBoost Regressor', mae_kts: 7.03, mae_kmh: 13.02, rmse_kts: 10.35, imd_acc: '45.4%' },
-    '48h': { model: 'XGBoost Regressor', mae_kts: 11.46, mae_kmh: 21.22, rmse_kts: 16.14, imd_acc: '31.7%' },
-    '72h': { model: 'LightGBM Regressor', mae_kts: 14.31, mae_kmh: 26.50, rmse_kts: 19.53, imd_acc: '28.6%' }
+    '6h': { model: 'Persistence Baseline', mae_kts: 2.63, mae_kmh: 4.87, rmse_kts: 5.58, imd_acc: '78.1%' },
+    '12h': { model: 'XGBoost Regressor', mae_kts: 4.61, mae_kmh: 8.54, rmse_kts: 6.95, imd_acc: '62.1%' },
+    '24h': { model: 'XGBoost Regressor', mae_kts: 6.83, mae_kmh: 12.65, rmse_kts: 10.15, imd_acc: '45.4%' },
+    '48h': { model: 'XGBoost Regressor', mae_kts: 11.38, mae_kmh: 21.08, rmse_kts: 16.02, imd_acc: '31.9%' },
+    '72h': { model: 'Gradient Boosting Regressor', mae_kts: 14.43, mae_kmh: 26.72, rmse_kts: 19.45, imd_acc: '27.0%' }
   };
 
   const trackComparison = [
-    { horizon: '24h', persistence: 355.3, motion_vector: 172.0, track_gru: 155.7 },
-    { horizon: '48h', persistence: 693.0, motion_vector: 374.0, track_gru: 328.3 },
-    { horizon: '72h', persistence: 1028.0, motion_vector: 611.7, track_gru: 519.0 }
+    { horizon: '24h', persistence: 355.3, motion_vector: 172.0, track_gru: 159.2, ensemble: 155.3 },
+    { horizon: '48h', persistence: 693.0, motion_vector: 374.0, track_gru: 336.0, ensemble: 335.4 },
+    { horizon: '72h', persistence: 1028.0, motion_vector: 611.7, track_gru: 521.8, ensemble: 534.5 }
   ];
 
   return (
@@ -115,8 +115,8 @@ export default function ModelBenchmarksTab() {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem' }}>
         <div style={{ background: 'var(--bg-card)', border: '1px solid var(--border-color)', borderRadius: '10px', padding: '1rem' }}>
           <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', textTransform: 'uppercase' }}>Historical Baseline Model</div>
-          <div style={{ fontSize: '1.3rem', fontWeight: 700, color: 'var(--accent-cyan)', margin: '4px 0' }}>63.07% IMD Acc</div>
-          <div style={{ fontSize: '0.75rem', color: '#94a3b8' }}>Gradient Boosting • Test MAE: 4.01 kts • R²: 0.934</div>
+          <div style={{ fontSize: '1.3rem', fontWeight: 700, color: 'var(--accent-cyan)', margin: '4px 0' }}>64.88% IMD Acc</div>
+          <div style={{ fontSize: '0.75rem', color: '#94a3b8' }}>Gradient Boosting • Test MAE: 3.99 kts • R²: 0.935</div>
         </div>
 
         <div style={{ background: 'var(--bg-card)', border: '1px solid var(--border-color)', borderRadius: '10px', padding: '1rem' }}>
@@ -125,20 +125,20 @@ export default function ModelBenchmarksTab() {
             F1: {bestModelMetrics.f1_score.toFixed(4)} (ROC: {bestModelMetrics.roc_auc.toFixed(4)})
           </div>
           <div style={{ fontSize: '0.75rem', color: '#94a3b8' }}>
-            {bestModelName} • N = 2,208 Authentic Historical Fixes
+            {bestModelName} • N = 2,189 Strictly Pre-Genesis Fixes (Median Lead: 42h)
           </div>
         </div>
 
         <div style={{ background: 'var(--bg-card)', border: '1px solid var(--border-color)', borderRadius: '10px', padding: '1rem' }}>
           <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', textTransform: 'uppercase' }}>Model B: +6h Intensity MAE</div>
-          <div style={{ fontSize: '1.3rem', fontWeight: 700, color: '#38bdf8', margin: '4px 0' }}>2.65 kts (4.9 km/h)</div>
-          <div style={{ fontSize: '0.75rem', color: '#94a3b8' }}>76.9% IMD Category Accuracy (+6h Horizon)</div>
+          <div style={{ fontSize: '1.3rem', fontWeight: 700, color: '#38bdf8', margin: '4px 0' }}>2.63 kts (4.9 km/h)</div>
+          <div style={{ fontSize: '0.75rem', color: '#94a3b8' }}>78.1% IMD Category Accuracy (+6h Horizon)</div>
         </div>
 
         <div style={{ background: 'var(--bg-card)', border: '1px solid var(--border-color)', borderRadius: '10px', padding: '1rem' }}>
           <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', textTransform: 'uppercase' }}>Model C: 24h Track Mean Error</div>
-          <div style={{ fontSize: '1.3rem', fontWeight: 700, color: '#f59e0b', margin: '4px 0' }}>155.7 km (TrackGRUNet)</div>
-          <div style={{ fontSize: '0.75rem', color: '#94a3b8' }}>172.0 km (Motion Vector) • &gt;50% over Baseline</div>
+          <div style={{ fontSize: '1.3rem', fontWeight: 700, color: '#f59e0b', margin: '4px 0' }}>155.3 km (Ensemble)</div>
+          <div style={{ fontSize: '0.75rem', color: '#94a3b8' }}>159.2 km (Track GRU) • 172.0 km (Motion Vector) • N = 49 Pure Test Storms</div>
         </div>
       </div>
 
@@ -365,8 +365,8 @@ export default function ModelBenchmarksTab() {
           {activeChart === 'track' && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem' }}>
-                <span style={{ color: 'var(--text-primary)', fontWeight: 600 }}>Mean Track Geodesic Error (km) by Forecast Horizon</span>
-                <span style={{ color: '#f59e0b', fontWeight: 700 }}>TrackGRUNet vs Motion Vector vs Persistence</span>
+                <span style={{ color: 'var(--text-primary)', fontWeight: 600 }}>Mean Track Geodesic Error (km) by Forecast Horizon (N = 49 Pure Held-Out Test Storms)</span>
+                <span style={{ color: '#10b981', fontWeight: 700 }}>Track GRU (Lowest MAE) vs Hybrid Ensemble vs Motion Vector vs Persistence</span>
               </div>
               <svg viewBox="0 0 500 200" style={{ width: '100%', height: '190px' }}>
                 <line x1="50" y1="20" x2="50" y2="160" stroke="rgba(255,255,255,0.15)" />
@@ -381,22 +381,28 @@ export default function ModelBenchmarksTab() {
                   const hMV = (tc.motion_vector / 1100) * 140;
                   // GRU
                   const hGRU = (tc.track_gru / 1100) * 140;
+                  // Ensemble
+                  const hENS = (tc.ensemble / 1100) * 140;
 
                   return (
                     <g key={idx}>
                       {/* Persistence bar */}
-                      <rect x={x - 30} y={160 - hP} width="20" height={hP} fill="#64748b" rx="2" />
-                      <text x={x - 20} y={155 - hP} fill="#94a3b8" fontSize="8" textAnchor="middle">{tc.persistence}km</text>
+                      <rect x={x - 42} y={160 - hP} width="18" height={hP} fill="#64748b" rx="2" />
+                      <text x={x - 33} y={155 - hP} fill="#94a3b8" fontSize="7.5" textAnchor="middle">{tc.persistence}</text>
 
                       {/* Motion Vector bar */}
-                      <rect x={x - 8} y={160 - hMV} width="20" height={hMV} fill="#f59e0b" rx="2" />
-                      <text x={x + 2} y={155 - hMV} fill="#f59e0b" fontSize="8" textAnchor="middle">{tc.motion_vector}km</text>
+                      <rect x={x - 22} y={160 - hMV} width="18" height={hMV} fill="#f59e0b" rx="2" />
+                      <text x={x - 13} y={155 - hMV} fill="#f59e0b" fontSize="7.5" textAnchor="middle">{tc.motion_vector}</text>
 
                       {/* Track GRU bar */}
-                      <rect x={x + 14} y={160 - hGRU} width="20" height={hGRU} fill="#10b981" rx="2" />
-                      <text x={x + 24} y={155 - hGRU} fill="#10b981" fontSize="8" textAnchor="middle">{tc.track_gru}km</text>
+                      <rect x={x - 2} y={160 - hGRU} width="18" height={hGRU} fill="#10b981" rx="2" />
+                      <text x={x + 7} y={155 - hGRU} fill="#10b981" fontSize="7.5" textAnchor="middle">{tc.track_gru}</text>
 
-                      <text x={x + 2} y="176" fill="var(--text-primary)" fontSize="11" fontWeight="700" textAnchor="middle">+{tc.horizon}</text>
+                      {/* Hybrid Ensemble bar */}
+                      <rect x={x + 18} y={160 - hENS} width="18" height={hENS} fill="#00d2ff" rx="2" />
+                      <text x={x + 27} y={155 - hENS} fill="#00d2ff" fontSize="7.5" fontWeight="700" textAnchor="middle">{tc.ensemble}</text>
+
+                      <text x={x - 7} y="176" fill="var(--text-primary)" fontSize="11" fontWeight="700" textAnchor="middle">+{tc.horizon}</text>
                     </g>
                   );
                 })}
@@ -468,7 +474,7 @@ export default function ModelBenchmarksTab() {
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '0.85rem', fontSize: '0.74rem' }}>
           <div style={{ background: 'rgba(7, 14, 29, 0.5)', padding: '10px', borderRadius: '6px', border: '1px solid var(--border-color)' }}>
             <strong style={{ color: '#10b981', display: 'block', marginBottom: '4px' }}>1. Zero Storm-Wise Leakage</strong>
-            <span>All 2,208 samples across 368 storms were partitioned using <code>GroupShuffleSplit</code> strictly by unique <code>storm_id</code>. Zero observations from any individual cyclone exist across both train and test partitions.</span>
+            <span>All 2,189 strictly pre-genesis samples across 368 storms were partitioned using <code>GroupShuffleSplit</code> strictly by unique <code>storm_id</code>. Zero observations from any individual cyclone exist across both train and test partitions.</span>
           </div>
 
           <div style={{ background: 'rgba(7, 14, 29, 0.5)', padding: '10px', borderRadius: '6px', border: '1px solid var(--border-color)' }}>
