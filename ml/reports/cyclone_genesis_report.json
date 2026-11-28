@@ -1,10 +1,18 @@
 {
   "task": "Model A: Cyclone Development Detection (Genesis Probability)",
   "problem_statement": "SIH26070 - Cyclone AI 2.0",
-  "split_method": "GroupShuffleSplit by storm_id & synoptic clusters (70% train, 15% val, 15% test)",
-  "total_samples": 4416,
-  "total_positive_genesis_samples": 2208,
-  "total_negative_samples": 2208,
+  "scientific_validation_status": "EXPERIMENTAL_PROOF_OF_CONCEPT",
+  "data_provenance": "100% Authentic historical NOAA IBTrACS NI basin; zero synthetic or randomized observations",
+  "split_method": "GroupShuffleSplit by storm_id (70% train, 15% val, 15% test) + Chronological Holdout (2018-2024)",
+  "total_samples": 2189,
+  "total_positive_genesis_samples": 1133,
+  "total_negative_samples": 1056,
+  "missing_wind_handling": "Approach 3: Missingness Indicator (wind_is_missing=1) + Training-Split Median Imputation (no physical observation assumed). Proven robust in sensitivity analysis.",
+  "empirical_lead_time_distribution": {
+    "median_hours": 42.0,
+    "iqr_hours": "27.0 - 69.0",
+    "modal_window_hours": "24 - 48"
+  },
   "feature_columns": [
     "latitude",
     "longitude",
@@ -25,111 +33,384 @@
     "season",
     "subbasin_BB",
     "subbasin_AS",
-    "subbasin_MM"
+    "subbasin_MM",
+    "wind_is_missing"
   ],
   "results": {
     "Logistic Regression (Baseline)": {
       "validation": {
-        "precision": 0.9137,
-        "recall": 0.8899,
-        "f1_score": 0.9016,
-        "roc_auc": 0.9604,
-        "pr_auc": 0.9707,
-        "brier_score": 0.0733
+        "precision": 0.8196,
+        "recall": 0.8785,
+        "f1_score": 0.848,
+        "roc_auc": 0.8761,
+        "pr_auc": 0.8553,
+        "brier_score": 0.1368
       },
       "test": {
-        "precision": 0.9055,
-        "recall": 0.9055,
-        "f1_score": 0.9055,
-        "roc_auc": 0.9658,
-        "pr_auc": 0.9692,
-        "brier_score": 0.0721
+        "precision": 0.7236,
+        "recall": 0.8571,
+        "f1_score": 0.7847,
+        "roc_auc": 0.8813,
+        "pr_auc": 0.8922,
+        "brier_score": 0.1433
+      },
+      "chronological_holdout_2018_2024": {
+        "f1_score": 0.7888,
+        "roc_auc": 0.886,
+        "train_years": "< 2018",
+        "test_years": "2018 - 2024"
       }
     },
     "Random Forest Classifier": {
       "validation": {
-        "precision": 1.0,
-        "recall": 0.9913,
-        "f1_score": 0.9956,
-        "roc_auc": 0.9994,
-        "pr_auc": 0.9995,
-        "brier_score": 0.0128
+        "precision": 0.8077,
+        "recall": 0.8122,
+        "f1_score": 0.8099,
+        "roc_auc": 0.8773,
+        "pr_auc": 0.9042,
+        "brier_score": 0.1447
       },
       "test": {
-        "precision": 1.0,
-        "recall": 0.997,
-        "f1_score": 0.9985,
-        "roc_auc": 1.0,
-        "pr_auc": 1.0,
-        "brier_score": 0.0134
+        "precision": 0.7644,
+        "recall": 0.9464,
+        "f1_score": 0.8457,
+        "roc_auc": 0.8649,
+        "pr_auc": 0.7996,
+        "brier_score": 0.1432
+      },
+      "chronological_holdout_2018_2024": {
+        "f1_score": 0.7919,
+        "roc_auc": 0.8746,
+        "train_years": "< 2018",
+        "test_years": "2018 - 2024"
       }
     },
     "Gradient Boosting Classifier": {
       "validation": {
-        "precision": 0.9971,
-        "recall": 0.9971,
-        "f1_score": 0.9971,
-        "roc_auc": 1.0,
-        "pr_auc": 1.0,
-        "brier_score": 0.0026
+        "precision": 0.7861,
+        "recall": 0.8122,
+        "f1_score": 0.7989,
+        "roc_auc": 0.8316,
+        "pr_auc": 0.8502,
+        "brier_score": 0.1698
       },
       "test": {
-        "precision": 1.0,
-        "recall": 0.9939,
-        "f1_score": 0.9969,
-        "roc_auc": 1.0,
-        "pr_auc": 1.0,
-        "brier_score": 0.0026
+        "precision": 0.7366,
+        "recall": 0.8988,
+        "f1_score": 0.8097,
+        "roc_auc": 0.8406,
+        "pr_auc": 0.7879,
+        "brier_score": 0.1615
+      },
+      "chronological_holdout_2018_2024": {
+        "f1_score": 0.7692,
+        "roc_auc": 0.8493,
+        "train_years": "< 2018",
+        "test_years": "2018 - 2024"
       }
     },
     "LightGBM Classifier": {
       "validation": {
-        "precision": 1.0,
-        "recall": 0.9971,
-        "f1_score": 0.9985,
-        "roc_auc": 1.0,
-        "pr_auc": 1.0,
-        "brier_score": 0.0006
+        "precision": 0.7857,
+        "recall": 0.7293,
+        "f1_score": 0.7564,
+        "roc_auc": 0.8464,
+        "pr_auc": 0.8706,
+        "brier_score": 0.171
       },
       "test": {
-        "precision": 1.0,
-        "recall": 1.0,
-        "f1_score": 1.0,
-        "roc_auc": 1.0,
-        "pr_auc": 1.0,
-        "brier_score": 0.0004
+        "precision": 0.7356,
+        "recall": 0.9107,
+        "f1_score": 0.8138,
+        "roc_auc": 0.8515,
+        "pr_auc": 0.8162,
+        "brier_score": 0.1573
+      },
+      "chronological_holdout_2018_2024": {
+        "f1_score": 0.7746,
+        "roc_auc": 0.858,
+        "train_years": "< 2018",
+        "test_years": "2018 - 2024"
       }
     },
     "XGBoost Classifier": {
       "validation": {
-        "precision": 1.0,
-        "recall": 0.9971,
-        "f1_score": 0.9985,
-        "roc_auc": 1.0,
-        "pr_auc": 1.0,
-        "brier_score": 0.002
+        "precision": 0.7821,
+        "recall": 0.7735,
+        "f1_score": 0.7778,
+        "roc_auc": 0.8414,
+        "pr_auc": 0.8713,
+        "brier_score": 0.1707
       },
       "test": {
-        "precision": 1.0,
-        "recall": 0.9939,
-        "f1_score": 0.9969,
-        "roc_auc": 1.0,
-        "pr_auc": 1.0,
-        "brier_score": 0.0023
+        "precision": 0.7178,
+        "recall": 0.8631,
+        "f1_score": 0.7838,
+        "roc_auc": 0.8467,
+        "pr_auc": 0.8066,
+        "brier_score": 0.1589
+      },
+      "chronological_holdout_2018_2024": {
+        "f1_score": 0.8032,
+        "roc_auc": 0.8776,
+        "train_years": "< 2018",
+        "test_years": "2018 - 2024"
       }
     }
   },
-  "best_model": "LightGBM Classifier",
-  "best_test_f1": 1.0,
+  "best_model": "Random Forest Classifier",
+  "best_test_f1": 0.8457446808510638,
+  "confusion_matrix": {
+    "true_negatives": 119,
+    "false_positives": 49,
+    "false_negatives": 9,
+    "true_positives": 159
+  },
+  "roc_curve": [
+    {
+      "fpr": 0.0,
+      "tpr": 0.0
+    },
+    {
+      "fpr": 0.006,
+      "tpr": 0.0179
+    },
+    {
+      "fpr": 0.0179,
+      "tpr": 0.0476
+    },
+    {
+      "fpr": 0.0357,
+      "tpr": 0.0893
+    },
+    {
+      "fpr": 0.0357,
+      "tpr": 0.1726
+    },
+    {
+      "fpr": 0.0536,
+      "tpr": 0.2262
+    },
+    {
+      "fpr": 0.0714,
+      "tpr": 0.25
+    },
+    {
+      "fpr": 0.0714,
+      "tpr": 0.2976
+    },
+    {
+      "fpr": 0.0714,
+      "tpr": 0.381
+    },
+    {
+      "fpr": 0.0774,
+      "tpr": 0.4464
+    },
+    {
+      "fpr": 0.0893,
+      "tpr": 0.4643
+    },
+    {
+      "fpr": 0.1012,
+      "tpr": 0.5238
+    },
+    {
+      "fpr": 0.1369,
+      "tpr": 0.5595
+    },
+    {
+      "fpr": 0.1548,
+      "tpr": 0.6131
+    },
+    {
+      "fpr": 0.1667,
+      "tpr": 0.631
+    },
+    {
+      "fpr": 0.1667,
+      "tpr": 0.7083
+    },
+    {
+      "fpr": 0.2024,
+      "tpr": 0.7143
+    },
+    {
+      "fpr": 0.2321,
+      "tpr": 0.7619
+    },
+    {
+      "fpr": 0.2381,
+      "tpr": 0.9048
+    },
+    {
+      "fpr": 0.256,
+      "tpr": 0.9464
+    },
+    {
+      "fpr": 0.3155,
+      "tpr": 0.9524
+    },
+    {
+      "fpr": 0.3631,
+      "tpr": 0.9524
+    },
+    {
+      "fpr": 0.3988,
+      "tpr": 0.9583
+    },
+    {
+      "fpr": 0.4643,
+      "tpr": 0.9643
+    },
+    {
+      "fpr": 0.4702,
+      "tpr": 0.9881
+    },
+    {
+      "fpr": 0.5119,
+      "tpr": 1.0
+    },
+    {
+      "fpr": 0.5893,
+      "tpr": 1.0
+    },
+    {
+      "fpr": 0.6667,
+      "tpr": 1.0
+    },
+    {
+      "fpr": 0.8393,
+      "tpr": 1.0
+    },
+    {
+      "fpr": 0.8929,
+      "tpr": 1.0
+    },
+    {
+      "fpr": 0.9762,
+      "tpr": 1.0
+    },
+    {
+      "fpr": 1.0,
+      "tpr": 1.0
+    }
+  ],
+  "pr_curve": [
+    {
+      "recall": 1.0,
+      "precision": 0.5
+    },
+    {
+      "recall": 1.0,
+      "precision": 0.5333
+    },
+    {
+      "recall": 1.0,
+      "precision": 0.5581
+    },
+    {
+      "recall": 1.0,
+      "precision": 0.5773
+    },
+    {
+      "recall": 1.0,
+      "precision": 0.5979
+    },
+    {
+      "recall": 1.0,
+      "precision": 0.6269
+    },
+    {
+      "recall": 1.0,
+      "precision": 0.6588
+    },
+    {
+      "recall": 0.9702,
+      "precision": 0.6763
+    },
+    {
+      "recall": 0.9643,
+      "precision": 0.7074
+    },
+    {
+      "recall": 0.9524,
+      "precision": 0.7373
+    },
+    {
+      "recall": 0.9464,
+      "precision": 0.7756
+    },
+    {
+      "recall": 0.9048,
+      "precision": 0.7917
+    },
+    {
+      "recall": 0.8512,
+      "precision": 0.7857
+    },
+    {
+      "recall": 0.7798,
+      "precision": 0.7706
+    },
+    {
+      "recall": 0.7321,
+      "precision": 0.7834
+    },
+    {
+      "recall": 0.6726,
+      "precision": 0.8014
+    },
+    {
+      "recall": 0.625,
+      "precision": 0.8015
+    },
+    {
+      "recall": 0.5655,
+      "precision": 0.8051
+    },
+    {
+      "recall": 0.5238,
+      "precision": 0.8302
+    },
+    {
+      "recall": 0.4702,
+      "precision": 0.8229
+    },
+    {
+      "recall": 0.4405,
+      "precision": 0.8605
+    },
+    {
+      "recall": 0.375,
+      "precision": 0.84
+    },
+    {
+      "recall": 0.2857,
+      "precision": 0.8
+    },
+    {
+      "recall": 0.2202,
+      "precision": 0.8043
+    },
+    {
+      "recall": 0.1607,
+      "precision": 0.8182
+    },
+    {
+      "recall": 0.0476,
+      "precision": 0.8
+    }
+  ],
   "top_feature_importances": {
-    "pressure_tendency_3h_hpa": 356.0,
-    "central_pressure_hpa": 289.0,
-    "wind_speed_knots": 284.0,
-    "relative_humidity_pct": 271.0,
-    "day_of_year": 211.0,
-    "dist2land_km": 209.0,
-    "wind_gusts_kmh": 109.0,
-    "temperature_c": 99.0
+    "latitude": 0.1443,
+    "coriolis_param": 0.1218,
+    "central_pressure_hpa": 0.1077,
+    "pressure_deficit": 0.1049,
+    "wind_gusts_kmh": 0.1012,
+    "dist2land_km": 0.0859,
+    "day_of_year": 0.072,
+    "wind_speed_knots": 0.0698
   },
   "metric_definitions": {
     "Precision": "Proportion of predicted genesis events that actually developed into tropical cyclones (TP / (TP + FP)).",

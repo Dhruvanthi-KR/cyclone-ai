@@ -35,16 +35,30 @@
     "pressure_coverage_percent": 79.31,
     "named_storms_count": 106,
     "imd_category_distribution": {
-      "Depression (D)": 5803,
-      "Deep Depression (DD)": 2815,
-      "Cyclonic Storm (CS)": 2403,
-      "Severe Cyclonic Storm (SCS)": 889,
+      "Depression (D)": 6009,
+      "Deep Depression (DD)": 2935,
+      "Cyclonic Storm (CS)": 2140,
+      "Severe Cyclonic Storm (SCS)": 865,
       "Low Pressure Area / Remnant": 803,
-      "Very Severe Cyclonic Storm (VSCS)": 746,
+      "Very Severe Cyclonic Storm (VSCS)": 720,
       "Unknown": 544,
-      "Extremely Severe Cyclonic Storm (ESCS)": 378,
-      "Super Cyclonic Storm (SuCS)": 52
+      "Extremely Severe Cyclonic Storm (ESCS)": 367,
+      "Super Cyclonic Storm (SuCS)": 50
     }
+  },
+  "scientific_wind_harmonization": {
+    "standard_averaging_period": "3-minute sustained wind (RSMC New Delhi / IMD operational standard)",
+    "methodology_reference": "WMO Technical Document No. 1555 (Harper, Kepert, & Ginger, 2010)",
+    "conversion_ratios": {
+      "JTWC_1min_to_IMD_3min": 0.95,
+      "WMO_NI_to_IMD_3min": 1.0
+    },
+    "conversion_notes": "WMO_WIND in NI basin is verified to be 99.96% identical to NEWDELHI_WIND, representing direct IMD 3-min data rather than 10-min mean; JTWC 1-min wind is converted via 0.95 factor under open-sea 10m exposure assumptions.",
+    "preserved_raw_fields": [
+      "imd_wind_knots (3-min)",
+      "wmo_wind_knots (direct/3-min)",
+      "usa_wind_knots (1-min)"
+    ]
   },
   "fields_dictionary": {
     "storm_id": "Unique IBTrACS storm identifier (e.g. 1999298N12093)",
@@ -59,9 +73,13 @@
     "longitude": "Longitude coordinate in degrees East [-180, 180]",
     "dist2land_km": "Distance to nearest coastline in kilometers",
     "landfall": "Landfall status (0 for exact landfall point)",
-    "wind_speed_knots": "Harmonized maximum sustained wind speed (knots)",
+    "imd_wind_knots": "Raw 3-minute sustained maximum wind speed reported by IMD (knots)",
+    "wmo_wind_knots": "Raw maximum sustained wind speed under WMO consensus (knots; corresponds to IMD 3-min in NI basin)",
+    "usa_wind_knots": "Raw 1-minute sustained maximum wind speed reported by JTWC (knots)",
+    "wind_speed_knots": "Harmonized 3-minute sustained maximum wind speed standardized via WMO TD-1555 (knots)",
     "wind_speed_kmh": "Harmonized maximum sustained wind speed (km/h)",
     "wind_speed_ms": "Harmonized maximum sustained wind speed (m/s)",
+    "wind_averaging_standard": "Averaging duration specification and conversion standard used for each fix",
     "central_pressure_hpa": "Harmonized minimum central pressure (hPa/mb)",
     "imd_category": "Official IMD storm classification (SuCS, ESCS, VSCS, SCS, CS, DD, D)",
     "saffir_simpson_category": "Saffir-Simpson Hurricane Wind Scale Category",

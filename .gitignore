@@ -30,6 +30,7 @@ frontend/.vite/
 .env.*.local
 frontend/.env
 !frontend/.env.example
+!.env.example
 
 # Large Datasets & Raw Satellite Feeds
 datasets/raw/
@@ -60,6 +61,16 @@ ml/checkpoints/*
 *.bin
 *.safetensors
 
+# Pre-regeneration and baseline backups
+backups/
+
+# Temporary scratch scripts & audit artifacts
+scratch/
+
+# Internal audit manifests containing local machine paths
+ml/reports/pre_regeneration_provenance_manifest.json
+POST_REGENERATION_FINAL_AUDIT.md
+
 # OS & Editor generated files
 .DS_Store
 Thumbs.db
@@ -67,4 +78,4 @@ Thumbs.db
 .idea/
 *.swp
 *.swo
-
+*.log

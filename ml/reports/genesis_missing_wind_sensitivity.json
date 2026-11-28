@@ -1,0 +1,165 @@
+{
+  "affected_samples_count": 33,
+  "affected_storms_count": 7,
+  "affected_storms": [
+    "1994206N22107",
+    "2005260N20091",
+    "2005262N13127",
+    "2017232N19130",
+    "2025233N15126",
+    "2025266N11137",
+    "2025329N04100"
+  ],
+  "storm_breakdown": {
+    "1994206N22107 (Season 1994)": 6,
+    "2005260N20091 (Season 2005)": 2,
+    "2005262N13127 (Season 2005)": 6,
+    "2017232N19130 (Season 2017)": 6,
+    "2025233N15126 (Season 2025)": 6,
+    "2025266N11137 (Season 2025)": 6,
+    "2025329N04100 (Season 2025)": 1
+  },
+  "approaches": {
+    "approach_1_fixed_25": {
+      "approach": "Approach 1: Fixed Meteorological Baseline (25 kts)",
+      "total_samples": 2189,
+      "positive_samples": 1133,
+      "negative_samples": 1056,
+      "random_test_metrics": {
+        "precision": 0.7571,
+        "recall": 0.9464,
+        "f1": 0.8413,
+        "roc_auc": 0.8583,
+        "pr_auc": 0.7673,
+        "brier_score": 0.1437,
+        "confusion_matrix": {
+          "TN": 117,
+          "FP": 51,
+          "FN": 9,
+          "TP": 159
+        },
+        "sample_counts": {
+          "train": 1522,
+          "val": 331,
+          "test": 336,
+          "test_positive": 168,
+          "test_negative": 168
+        }
+      },
+      "chronological_holdout_metrics": {
+        "precision": 0.7552,
+        "recall": 0.835,
+        "f1": 0.7931,
+        "roc_auc": 0.8519,
+        "pr_auc": 0.8308,
+        "brier_score": 0.1563,
+        "confusion_matrix": {
+          "TN": 217,
+          "FP": 82,
+          "FN": 50,
+          "TP": 253
+        },
+        "sample_counts": {
+          "train": 1587,
+          "test": 602,
+          "test_positive": 303,
+          "test_negative": 299
+        }
+      }
+    },
+    "approach_2_exclusion": {
+      "approach": "Approach 2: Complete-Case Exclusion (Drop Missing)",
+      "total_samples": 2088,
+      "positive_samples": 1100,
+      "negative_samples": 988,
+      "random_test_metrics": {
+        "precision": 0.7619,
+        "recall": 0.9581,
+        "f1": 0.8488,
+        "roc_auc": 0.8384,
+        "pr_auc": 0.8305,
+        "brier_score": 0.1557,
+        "confusion_matrix": {
+          "TN": 100,
+          "FP": 50,
+          "FN": 7,
+          "TP": 160
+        },
+        "sample_counts": {
+          "train": 1459,
+          "val": 312,
+          "test": 317,
+          "test_positive": 167,
+          "test_negative": 150
+        }
+      },
+      "chronological_holdout_metrics": {
+        "precision": 0.77,
+        "recall": 0.831,
+        "f1": 0.7993,
+        "roc_auc": 0.8598,
+        "pr_auc": 0.847,
+        "brier_score": 0.1541,
+        "confusion_matrix": {
+          "TN": 227,
+          "FP": 72,
+          "FN": 49,
+          "TP": 241
+        },
+        "sample_counts": {
+          "train": 1499,
+          "test": 589,
+          "test_positive": 290,
+          "test_negative": 299
+        }
+      }
+    },
+    "approach_3_indicator_median": {
+      "approach": "Approach 3: Missingness Indicator + Training-Split Median",
+      "total_samples": 2189,
+      "positive_samples": 1133,
+      "negative_samples": 1056,
+      "random_test_metrics": {
+        "precision": 0.7644,
+        "recall": 0.9464,
+        "f1": 0.8457,
+        "roc_auc": 0.8628,
+        "pr_auc": 0.7914,
+        "brier_score": 0.1439,
+        "confusion_matrix": {
+          "TN": 119,
+          "FP": 49,
+          "FN": 9,
+          "TP": 159
+        },
+        "sample_counts": {
+          "train": 1522,
+          "val": 331,
+          "test": 336,
+          "test_positive": 168,
+          "test_negative": 168
+        }
+      },
+      "chronological_holdout_metrics": {
+        "precision": 0.7552,
+        "recall": 0.835,
+        "f1": 0.7931,
+        "roc_auc": 0.872,
+        "pr_auc": 0.867,
+        "brier_score": 0.1508,
+        "confusion_matrix": {
+          "TN": 217,
+          "FP": 82,
+          "FN": 50,
+          "TP": 253
+        },
+        "sample_counts": {
+          "train": 1587,
+          "test": 602,
+          "test_positive": 303,
+          "test_negative": 299
+        }
+      }
+    }
+  }
+}

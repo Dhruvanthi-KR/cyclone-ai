@@ -25,7 +25,7 @@ class TrackForecastRequest(BaseModel):
     )
     model_type: Optional[str] = Field(
         default="motion_vector",
-        description="Forecasting model to use: 'motion_vector' (default physics-guided) or 'persistence'"
+        description="Forecasting model to use: 'motion_vector' (physics-guided), 'track_gru' (deep neural network), 'ensemble' (hybrid physics+GRU), or 'persistence'"
     )
 
 

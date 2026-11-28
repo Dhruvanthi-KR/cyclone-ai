@@ -31,8 +31,9 @@ from ml.track_forecast import (
     MotionVectorForecaster,
     REPORT_PATH
 )
-
-client = TestClient(app)
+from app.api.forecast import forecast_cyclone_positions, get_forecast_evaluation
+from app.schemas.forecast import TrackForecastRequest, TrackObservation
+from pydantic import ValidationError
 
 
 class TestGeodesicUtilities:
@@ -140,47 +141,43 @@ class TestTrackForecastingEngine:
         ]
         res = forecast_cyclone_track(fixes)
         assert res["status"] == "success"
-        assert len(res["forecast_points"]) == 3
+        assert len(res["forecast_points"]) == 5
         horizons = [p["lead_hours"] for p in res["forecast_points"]]
-        assert horizons == [24, 48, 72]
+        assert horizons == [6, 12, 24, 48, 72]
         # Predicted points must advance northwestward
-        assert res["forecast_points"][0]["latitude"] > 15.2
-        assert res["forecast_points"][0]["longitude"] < 87.5
+        assert res["forecast_points"][2]["latitude"] > 15.2
+        assert res["forecast_points"][2]["longitude"] < 87.5
 
 
 class TestBackendForecastEndpoints:
-    """Tests FastAPI /api/forecast/track and /api/forecast/evaluation endpoints."""
+    """Tests FastAPI /api/forecast/track and /api/forecast/evaluation endpoints directly without IOCP deadlock."""
 
     def test_post_forecast_track_valid(self):
-        payload = {
-            "observations": [
-                {"latitude": 14.5, "longitude": 88.0, "iso_time": "2024-05-18T00:00:00Z", "wind_speed_knots": 45.0},
-                {"latitude": 15.1, "longitude": 87.5, "iso_time": "2024-05-18T06:00:00Z", "wind_speed_knots": 55.0},
-                {"latitude": 15.8, "longitude": 87.0, "iso_time": "2024-05-18T12:00:00Z", "wind_speed_knots": 65.0}
+        req = TrackForecastRequest(
+            observations=[
+                TrackObservation(latitude=14.5, longitude=88.0, iso_time="2024-05-18T00:00:00Z", wind_speed_knots=45.0),
+                TrackObservation(latitude=15.1, longitude=87.5, iso_time="2024-05-18T06:00:00Z", wind_speed_knots=55.0),
+                TrackObservation(latitude=15.8, longitude=87.0, iso_time="2024-05-18T12:00:00Z", wind_speed_knots=65.0)
             ],
-            "model_type": "motion_vector"
-        }
-        response = client.post("/api/forecast/track", json=payload)
-        assert response.status_code == 200
-        data = response.json()
+            model_type="motion_vector"
+        )
+        res = forecast_cyclone_positions(req)
+        data = res.model_dump()
         assert data["status"] == "success"
-        assert len(data["forecast_points"]) == 3
+        assert len(data["forecast_points"]) == 5
         assert "landfall_assessment" in data
         assert "disclaimer" in data
 
     def test_post_forecast_track_too_few_observations(self):
-        payload = {
-            "observations": [
-                {"latitude": 14.5, "longitude": 88.0, "iso_time": "2024-05-18T00:00:00Z"}
-            ]
-        }
-        response = client.post("/api/forecast/track", json=payload)
-        assert response.status_code == 422  # Pydantic min_length=2
+        with pytest.raises(ValidationError):
+            TrackForecastRequest(
+                observations=[
+                    TrackObservation(latitude=14.5, longitude=88.0, iso_time="2024-05-18T00:00:00Z")
+                ]
+            )
 
     def test_get_forecast_evaluation(self):
-        response = client.get("/api/forecast/evaluation")
-        assert response.status_code == 200
-        data = response.json()
+        data = get_forecast_evaluation()
         assert data["task"] == "Task 4: Track Forecasting and Landfall Estimation"
         assert "geodesic_error_benchmark" in data
         benchmark = data["geodesic_error_benchmark"]

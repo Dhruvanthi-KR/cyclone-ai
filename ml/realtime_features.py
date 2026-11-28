@@ -79,9 +79,14 @@ def extract_cyclone_genesis_features(raw_record: Dict[str, Any]) -> Dict[str, fl
     pressure = float(raw_record.get("surface_pressure_hpa") or raw_record.get("central_pressure_hpa") or 1008.0)
     pressure_tendency_3h = float(raw_record.get("pressure_tendency_3h_hpa") or raw_record.get("pressure_tendency") or 0.0)
     
-    wind_kts = float(raw_record.get("wind_speed_knots") or 0.0)
-    if wind_kts == 0.0 and raw_record.get("wind_speed_kmh"):
-        wind_kts = float(raw_record["wind_speed_kmh"]) / 1.852
+    raw_wind_kts = raw_record.get("wind_speed_knots")
+    raw_wind_kmh = raw_record.get("wind_speed_kmh")
+    wind_is_missing = 1.0 if (raw_wind_kts is None or pd.isna(raw_wind_kts)) and (raw_wind_kmh is None or pd.isna(raw_wind_kmh)) else 0.0
+
+    if wind_is_missing == 0.0:
+        wind_kts = float(raw_wind_kts) if raw_wind_kts is not None and not pd.isna(raw_wind_kts) else float(raw_wind_kmh) / 1.852
+    else:
+        wind_kts = 25.0
 
     wind_gusts_kmh = float(raw_record.get("wind_gusts_kmh") or (wind_kts * 1.852 * 1.3))
     humidity_pct = float(raw_record.get("relative_humidity_pct") or 80.0)
@@ -143,7 +148,8 @@ def extract_cyclone_genesis_features(raw_record: Dict[str, Any]) -> Dict[str, fl
         "season": float(season),
         "subbasin_BB": is_bb,
         "subbasin_AS": is_as,
-        "subbasin_MM": is_mm
+        "subbasin_MM": is_mm,
+        "wind_is_missing": wind_is_missing
     }
 
 

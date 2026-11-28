@@ -431,7 +431,7 @@ export default function AiDetectionPanel() {
             }}
           >
             <Upload size={14} />
-            Satellite Vision
+            Satellite Vision (Prototype)
           </button>
         </div>
       </div>
@@ -1229,14 +1229,34 @@ export default function AiDetectionPanel() {
 
       {/* MODULE 3: SATELLITE VISION ANALYSIS */}
       {activeSubTab === 'vision' && (
-        <div className="ai-detection-grid">
-          <div style={{ background: 'var(--bg-card)', border: '1px solid var(--border-color)', borderRadius: '10px', padding: '1.25rem', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-            <h3 style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--text-primary)' }}>
-              Satellite Vision Frame Upload
-            </h3>
-            <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
-              Upload infrared or visible satellite frames (INSAT-3D, Kalpana, NOAA) for CNN eye detection.
-            </p>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+          <div
+            style={{
+              padding: '10px 14px',
+              borderRadius: '8px',
+              background: 'rgba(245, 158, 11, 0.12)',
+              border: '1px solid rgba(245, 158, 11, 0.35)',
+              color: '#fbbf24',
+              fontSize: '0.75rem',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '10px'
+            }}
+          >
+            <ShieldAlert size={18} color="#f59e0b" style={{ flexShrink: 0 }} />
+            <span>
+              <strong>Scientific Notice (Research Prototype):</strong> The satellite imagery classification pathway is an architectural prototype interface awaiting authenticated INSAT-3D/Kalpana-1 labeled datasets. Operational inference is driven by the validated numerical kinematic and synoptic models (Model A Genesis &amp; Model B Intensity).
+            </span>
+          </div>
+
+          <div className="ai-detection-grid">
+            <div style={{ background: 'var(--bg-card)', border: '1px solid var(--border-color)', borderRadius: '10px', padding: '1.25rem', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+              <h3 style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--text-primary)' }}>
+                Satellite Vision Frame Upload
+              </h3>
+              <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+                Upload infrared or visible satellite frames (INSAT-3D, Kalpana, NOAA) for CNN eye detection.
+              </p>
 
             <div
               style={{
@@ -1311,7 +1331,8 @@ export default function AiDetectionPanel() {
             )}
           </div>
         </div>
-      )}
+      </div>
+    )}
     </div>
   );
 }
