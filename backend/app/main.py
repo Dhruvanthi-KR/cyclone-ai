@@ -7,6 +7,8 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app.core.config import settings
 from app.api.routes import api_router
+from app.schemas.health import HealthResponse
+from app.services.health_service import get_system_health
 
 # Configure logging
 logging.basicConfig(
@@ -30,7 +32,7 @@ app.add_middleware(
     allow_origins=settings.CORS_ORIGINS,
     allow_origin_regex=settings.CORS_ORIGIN_REGEX,
     allow_credentials=True,
-    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_methods=["GET", "POST", "OPTIONS", "HEAD"],
     allow_headers=["*"],
 )
 
@@ -77,6 +79,12 @@ async def general_exception_handler(request: Request, exc: Exception):
 
 # Include API Router
 app.include_router(api_router, prefix=settings.API_PREFIX)
+
+@app.get("/health", response_model=HealthResponse, tags=["Health"], include_in_schema=False)
+@app.head("/health", include_in_schema=False)
+async def root_health():
+    """Root health alias delegating to standard health check."""
+    return get_system_health()
 
 @app.get("/", tags=["Root"])
 async def root():

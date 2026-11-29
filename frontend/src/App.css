@@ -136,8 +136,15 @@
   border-color: rgba(239, 68, 68, 0.4);
 }
 
-.connection-pill.checking {
+.connection-pill.checking,
+.connection-pill.connecting,
+.connection-pill.waking_up {
   border-color: rgba(0, 210, 255, 0.4);
+}
+
+.connection-pill.temporary_unavailable,
+.connection-pill.reconnecting {
+  border-color: rgba(245, 158, 11, 0.4);
 }
 
 .status-dot {
@@ -157,9 +164,18 @@
   box-shadow: 0 0 8px var(--danger);
 }
 
-.status-dot.checking {
+.status-dot.checking,
+.status-dot.connecting,
+.status-dot.waking_up {
   background: var(--accent-cyan);
   box-shadow: 0 0 8px var(--accent-cyan);
+  animation: pulse 1.5s infinite;
+}
+
+.status-dot.temporary_unavailable,
+.status-dot.reconnecting {
+  background: #f59e0b;
+  box-shadow: 0 0 8px #f59e0b;
   animation: pulse 1.5s infinite;
 }
 

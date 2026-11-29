@@ -1,0 +1,27 @@
+{
+  "include": [
+    "backend",
+    "ml",
+    "tests"
+  ],
+  "exclude": [
+    "**/node_modules",
+    "**/__pycache__",
+    "backend/.venv"
+  ],
+  "extraPaths": [
+    "backend",
+    "./backend"
+  ],
+  "executionEnvironments": [
+    {
+      "root": ".",
+      "extraPaths": [
+        "backend",
+        "./backend"
+      ]
+    }
+  ],
+  "venvPath": "backend",
+  "venv": ".venv"
+}

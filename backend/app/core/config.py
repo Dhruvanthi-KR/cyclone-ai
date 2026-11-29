@@ -19,6 +19,8 @@ class Settings:
             "http://127.0.0.1:5173",
             "http://localhost:3000",
             "http://127.0.0.1:3000",
+            "https://cyclone-ai-ruddy.vercel.app",
+            "https://cyclone-ai.vercel.app",
         ]
         if not raw_origins:
             return default_origins

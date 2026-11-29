@@ -26,10 +26,13 @@ import {
   AlertCircle,
   Eye,
   RotateCcw,
-  Zap
+  Zap,
+  Loader2
 } from 'lucide-react';
 import {
   checkBackendHealth,
+  verifyBackendReadiness,
+  wakeUpBackend,
   getApiBaseUrl,
   fetchCycloneSummary,
   fetchCycloneTrack,
@@ -63,11 +66,16 @@ import './App.css';
 function App() {
   const [activeTab, setActiveTab] = useState('dashboard');
   const [connectionState, setConnectionState] = useState({
-    status: 'checking',
+    status: 'waking_up', // 'waking_up' | 'connecting' | 'connected' | 'temporary_unavailable' | 'reconnecting' | 'disconnected'
     data: null,
     error: null,
     lastChecked: null,
+    wakeUpProgress: { elapsedSeconds: 0, maxSeconds: 90, attempt: 1 }
   });
+
+  const wakeUpAbortRef = useRef(null);
+  const failedSyncCountRef = useRef(0);
+  const isSyncingRef = useRef(false);
 
   // Telemetry & Dataset Summaries
   const [datasetSummary, setDatasetSummary] = useState(null);
@@ -98,12 +106,21 @@ function App() {
   const [selectedPoint, setSelectedPoint] = useState(null);
 
   // 1. Synchronize all system data from backend
-  const syncSystemData = useCallback(async () => {
+  const syncSystemData = useCallback(async (options = {}) => {
+    if (isSyncingRef.current) return;
+    isSyncingRef.current = true;
     setIsRefreshing(true);
-    setConnectionState((prev) => ({ ...prev, status: 'checking' }));
+
+    const { preserveConnectionStatus = false } = options;
+    if (!preserveConnectionStatus) {
+      setConnectionState((prev) => {
+        if (prev.status === 'connected') return { ...prev, status: 'connecting' };
+        return prev;
+      });
+    }
 
     try {
-      // Parallel fetch across key endpoints
+      // Parallel fetch across key endpoints with resilient retry client
       const [
         healthRes,
         summaryRes,
@@ -128,34 +145,60 @@ function App() {
         fetchForecastEvaluation()
       ]);
 
-      // A. Health check
-      if (healthRes.ok) {
+      // Requirement 7: Consistent verification
+      // Do not mark backend connected solely because one unrelated request succeeds.
+      // Must verify health AND application data consistency.
+      const isHealthOk = healthRes.ok && healthRes.data?.status === 'healthy';
+      const isAppConsistent = summaryRes.ok && summaryRes.data && !summaryRes.data.error;
+
+      if (isHealthOk && isAppConsistent) {
+        failedSyncCountRef.current = 0;
         setConnectionState({
           status: 'connected',
           data: healthRes.data,
           error: null,
           lastChecked: new Date().toLocaleTimeString(),
+          wakeUpProgress: null
         });
-      } else {
-        setConnectionState({
-          status: 'disconnected',
-          data: null,
-          error: healthRes.error,
+      } else if (isHealthOk && !isAppConsistent) {
+        failedSyncCountRef.current += 1;
+        setConnectionState((prev) => ({
+          ...prev,
+          status: 'temporary_unavailable',
+          data: healthRes.data,
+          error: summaryRes.error || 'Backend application endpoints returned inconsistent data',
           lastChecked: new Date().toLocaleTimeString(),
-        });
+          wakeUpProgress: null
+        }));
+      } else {
+        failedSyncCountRef.current += 1;
+        const willRetry = failedSyncCountRef.current < 3;
+        setConnectionState((prev) => ({
+          ...prev,
+          status: willRetry && prev.data ? 'temporary_unavailable' : 'disconnected',
+          error: healthRes.error || 'Backend server is unreachable',
+          lastChecked: new Date().toLocaleTimeString(),
+          wakeUpProgress: null
+        }));
+
+        if (willRetry) {
+          setTimeout(() => {
+            syncSystemData({ preserveConnectionStatus: true });
+          }, 5000);
+        }
       }
 
-      // B. Dataset Summary
+      // Preserve and update cached telemetry when responses are valid
       if (summaryRes.ok && summaryRes.data) {
         setDatasetSummary(summaryRes.data);
       }
 
-      // C. Canonical Status Snapshot (Priority 1 & 2)
+      // Canonical Status Snapshot (Priority 1 & 2)
       if (canonicalRes.ok && canonicalRes.data) {
         setCanonicalSnapshot(canonicalRes.data);
       }
 
-      // D. Active Cyclones & Basin State (Section 1)
+      // Active Cyclones & Basin State (Section 1)
       if (activeRes.ok && activeRes.data) {
         setActiveBasinData(activeRes.data);
 
@@ -195,22 +238,22 @@ function App() {
         }
       }
 
-      // D. Live Weather Synoptic Grid
+      // Live Weather Synoptic Grid
       if (liveWeatherRes.ok && liveWeatherRes.data) {
         setLiveWeatherData(liveWeatherRes.data);
       }
 
-      // E. Situation Report
+      // Situation Report
       if (sitRes.ok && sitRes.data) {
         setSituationReport(sitRes.data);
       }
 
-      // F. Coastal Risks
+      // Coastal Risks
       if (coastalRes.ok && coastalRes.data) {
         setCoastalRisks(coastalRes.data);
       }
 
-      // G. Model Performance & Warnings
+      // Model Performance & Warnings
       if (modelPerfRes.ok && modelPerfRes.data) setModelPerformance(modelPerfRes.data);
       if (warningsRes.ok && warningsRes.data) setImdWarnings(warningsRes.data);
       if (evalRes.ok && evalRes.data) setForecastEvaluation(evalRes.data);
@@ -219,15 +262,79 @@ function App() {
       setSecondsUntilNextRefresh(refreshIntervalSecs);
     } catch (err) {
       console.error('Error synchronizing Cyclone AI system:', err);
+      failedSyncCountRef.current += 1;
+      setConnectionState((prev) => ({
+        ...prev,
+        status: failedSyncCountRef.current < 3 && prev.data ? 'temporary_unavailable' : 'disconnected',
+        error: err.message || 'Error communicating with backend'
+      }));
     } finally {
       setIsRefreshing(false);
+      isSyncingRef.current = false;
     }
   }, [isTestMode, isHistoricalReplay, refreshIntervalSecs]);
 
-  // Initial mount sync & countdown timer
-  useEffect(() => {
-    syncSystemData();
+  // Automatic wake-up sequence on initial startup or explicit reconnect
+  const startWakeUpAndConnect = useCallback(async () => {
+    if (wakeUpAbortRef.current) {
+      wakeUpAbortRef.current.abort();
+    }
+    const abortController = new AbortController();
+    wakeUpAbortRef.current = abortController;
+
+    setConnectionState({
+      status: 'waking_up',
+      data: null,
+      error: null,
+      lastChecked: null,
+      wakeUpProgress: { elapsedSeconds: 0, maxSeconds: 90, attempt: 1 }
+    });
+
+    const result = await wakeUpBackend({
+      maxDurationMs: 90000,
+      probeTimeoutMs: 8000,
+      signal: abortController.signal,
+      onProgress: (progress) => {
+        setConnectionState((prev) => ({
+          ...prev,
+          status: 'waking_up',
+          wakeUpProgress: progress
+        }));
+      }
+    });
+
+    if (abortController.signal.aborted) return;
+
+    if (result.success) {
+      setConnectionState({
+        status: 'connected',
+        data: result.healthData,
+        error: null,
+        lastChecked: new Date().toLocaleTimeString(),
+        wakeUpProgress: null
+      });
+      // Synchronize full telemetry
+      await syncSystemData();
+    } else {
+      setConnectionState((prev) => ({
+        status: 'disconnected',
+        data: prev.data,
+        error: result.error,
+        lastChecked: new Date().toLocaleTimeString(),
+        wakeUpProgress: null
+      }));
+    }
   }, [syncSystemData]);
+
+  // Initial mount: automatic wake-up and connect
+  useEffect(() => {
+    startWakeUpAndConnect();
+    return () => {
+      if (wakeUpAbortRef.current) {
+        wakeUpAbortRef.current.abort();
+      }
+    };
+  }, [startWakeUpAndConnect]);
 
   // Interval timer for auto-polling
   useEffect(() => {
@@ -379,6 +486,10 @@ function App() {
             title={
               connectionState.status === 'connected'
                 ? `Connected to ${getApiBaseUrl()}`
+                : connectionState.status === 'waking_up'
+                ? `Waking up backend (Render cold start) at ${getApiBaseUrl()}`
+                : connectionState.status === 'temporary_unavailable' || connectionState.status === 'reconnecting'
+                ? `Temporarily unavailable - Reconnecting to ${getApiBaseUrl()}`
                 : connectionState.error || 'Connecting...'
             }
           >
@@ -386,13 +497,23 @@ function App() {
             <span>
               {connectionState.status === 'connected'
                 ? 'Backend: Live'
-                : connectionState.status === 'checking'
+                : connectionState.status === 'waking_up'
+                ? `Waking up (${connectionState.wakeUpProgress?.elapsedSeconds || 0}s)`
+                : connectionState.status === 'connecting'
                 ? 'Syncing...'
+                : connectionState.status === 'temporary_unavailable' || connectionState.status === 'reconnecting'
+                ? 'Reconnecting...'
                 : 'Disconnected'}
             </span>
             <button
               className={`refresh-btn ${isRefreshing ? 'spinning' : ''}`}
-              onClick={syncSystemData}
+              onClick={() => {
+                if (connectionState.status === 'disconnected') {
+                  startWakeUpAndConnect();
+                } else {
+                  syncSystemData();
+                }
+              }}
               title="Refresh all real-time meteorological subsystems"
               aria-label="Refresh connection status"
             >
@@ -404,7 +525,88 @@ function App() {
 
       {/* Main Content Area */}
       <main className="main-content">
-        {/* Offline / Backend Disconnected Notification Banner */}
+        {/* Waking Up Notification Banner (During Render free-tier cold start) */}
+        {connectionState.status === 'waking_up' && (
+          <div
+            className="backend-banner waking-up"
+            style={{
+              background: 'rgba(0, 210, 255, 0.12)',
+              border: '1px solid rgba(0, 210, 255, 0.35)',
+              color: '#7dd3fc',
+              padding: '0.85rem 1.25rem',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              flexWrap: 'wrap',
+              gap: '0.75rem',
+              fontSize: '0.82rem',
+              borderRadius: '8px',
+              marginBottom: '1rem'
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+              <Loader2 size={18} className="spinning" color="#00d2ff" style={{ flexShrink: 0 }} />
+              <div>
+                <strong>Connecting / Waking up Backend:</strong> Render free service is spinning up from cold sleep ({connectionState.wakeUpProgress?.elapsedSeconds || 0}s / {connectionState.wakeUpProgress?.maxSeconds || 90}s). The dashboard will automatically connect as soon as the service responds.
+              </div>
+            </div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+              <span>Attempt #{connectionState.wakeUpProgress?.attempt || 1}</span>
+              <span>•</span>
+              <span style={{ color: '#00d2ff', fontFamily: 'var(--font-mono)' }}>Auto-reconnecting</span>
+            </div>
+          </div>
+        )}
+
+        {/* Temporarily Unavailable / Reconnecting Banner (Keeps cached data visible) */}
+        {(connectionState.status === 'temporary_unavailable' || connectionState.status === 'reconnecting') && (
+          <div
+            className="backend-banner temporary-unavailable"
+            style={{
+              background: 'rgba(245, 158, 11, 0.12)',
+              border: '1px solid rgba(245, 158, 11, 0.35)',
+              color: '#fde68a',
+              padding: '0.75rem 1.25rem',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              flexWrap: 'wrap',
+              gap: '0.75rem',
+              fontSize: '0.82rem',
+              borderRadius: '8px',
+              marginBottom: '1rem'
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+              <RefreshCw size={16} className="spinning" color="#f59e0b" style={{ flexShrink: 0 }} />
+              <div>
+                <strong>Backend Temporarily Unavailable:</strong> Automatic background reconnection in progress to <code>{getApiBaseUrl()}</code>. Cached historical and meteorological data remain visible.
+              </div>
+            </div>
+            <button
+              onClick={() => syncSystemData()}
+              disabled={isRefreshing}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '6px',
+                padding: '4px 10px',
+                borderRadius: '6px',
+                background: 'rgba(245, 158, 11, 0.25)',
+                border: '1px solid #f59e0b',
+                color: '#fde68a',
+                fontSize: '0.75rem',
+                fontWeight: 600,
+                cursor: 'pointer'
+              }}
+            >
+              <RotateCcw size={12} className={isRefreshing ? 'spinning' : ''} />
+              <span>Retry Now</span>
+            </button>
+          </div>
+        )}
+
+        {/* Offline / Backend Disconnected Notification Banner (Only after retries exhausted) */}
         {connectionState.status === 'disconnected' && (
           <div
             className="backend-offline-banner"
@@ -425,12 +627,12 @@ function App() {
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
               <AlertTriangle size={18} color="#ef4444" style={{ flexShrink: 0 }} />
-              <span>
-                <strong>Backend Disconnected:</strong> Could not establish connection to the FastAPI server at <code>{getApiBaseUrl()}</code>. Showing cached state or fallback view.
-              </span>
+              <div>
+                <strong>Backend Disconnected:</strong> Could not connect to the FastAPI server at <code>{getApiBaseUrl()}</code> after 90s wake-up window. {connectionState.error || 'Showing cached data or fallback view.'}
+              </div>
             </div>
             <button
-              onClick={syncSystemData}
+              onClick={startWakeUpAndConnect}
               disabled={isRefreshing}
               style={{
                 display: 'flex',
